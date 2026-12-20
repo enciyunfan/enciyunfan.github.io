@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SplitLap (SPLIT) Track-Day Video Debrief &amp; 14-Column Telemetry CSV Spec (EN / 中文)</title>
+  <meta name="description" content="How to debrief onboard racing videos offline, align GoPro GPMF clips by landmark, and export 14-column lap telemetry CSVs for SplitLap (SPLIT).">
+  <link rel="canonical" href="https://enciyunfan.github.io/split/onboard-video-csv-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SplitLap (SPLIT) Track-Day Video Debrief &amp; 14-Column Telemetry CSV Spec (EN / 中文)">
+  <meta property="og:description" content="How to debrief onboard racing videos offline, align GoPro GPMF clips by landmark, and export 14-column lap telemetry CSVs for SplitLap (SPLIT).">
+  <meta property="og:url" content="https://enciyunfan.github.io/split/onboard-video-csv-guide/">
+  <meta property="og:image" content="https://enciyunfan.github.io/assets/icons/split.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SplitLap (SPLIT) Track-Day Video Debrief &amp; 14-Column Telemetry CSV Spec (EN / 中文)">
+  <meta name="twitter:description" content="How to debrief onboard racing videos offline, align GoPro GPMF clips by landmark, and export 14-column lap telemetry CSVs for SplitLap (SPLIT).">
+  <meta name="twitter:image" content="https://enciyunfan.github.io/assets/icons/split.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Offline Track-Day Video Debrief, GoPro GPMF Sync & 14-Column Telemetry CSV Spec",
+  "description": "Practical guide to reviewing onboard racing videos between sessions, aligning two clips by visual landmarks or GoPro GPMF GPS, and formatting lap telemetry CSVs for SplitLap (SPLIT).",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": [
+    "en",
+    "zh-Hans"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://enciyunfan.github.io/#author",
+    "name": "Enci Wang",
+    "url": "https://enciyunfan.github.io/",
+    "email": "mailto:wecwinning@gmail.com",
+    "jobTitle": "Independent iOS Developer",
+    "sameAs": [
+      "https://github.com/enciyunfan",
+      "https://tilebird.club",
+      "https://pagefellow.top",
+      "https://www.starmeow.club"
+    ]
+  },
+  "about": {
+    "@id": "https://enciyunfan.github.io/split/#software"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What CSV columns does SplitLap accept for 3D chase and video-telemetry sync?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SplitLap supports standard 10-column lap telemetry CSVs (session_id, layout_id, vehicle_id, lap, valid, distance_m, elapsed_s, speed_kmh, x_m, y_m) plus 4 optional columns (video_time_s, throttle_pct, brake_bar, gear). It also includes flexible column mapping for UTF-8 device CSVs using decimal-degree latitude and longitude."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does automatic video_time_s alignment work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When a telemetry CSV includes video_time_s (seconds from the first frame of the video file), SplitLap checks that at least three increasing points maintain a constant offset within 10 ms and relative drift under 0.1% before suggesting automatic alignment. Without timecodes, you simply pause on the start/finish line or any known lap time to sync manually (including negative offsets for mid-lap clips)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my video is a standard phone or action-cam clip with no GPS or CSV?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You do not need GPS or a CSV to review corners. Import any MP4/MOV, step frame by frame, capture reference frames with corner notes or offline voice memos, and compare two runs side by side by stopping both clips at the same visual landmark (such as a 100m brake board or kerb entry)."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://enciyunfan.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SplitLap / SPLIT",
+      "item": "https://enciyunfan.github.io/split/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Video & CSV Guide",
+      "item": "https://enciyunfan.github.io/split/onboard-video-csv-guide/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Enci Wang &middot; Independent iOS Apps</a>
+      <nav class="topnav" aria-label="Main navigation"><a href="/">Home</a><a href="/wattpane/">Wattpane</a><a href="/keypane/">Keypane</a><a href="/pegcraft/">Pegcraft</a><a href="/split/" class="active">SplitLap / SPLIT</a><a href="/llms.txt">llms.txt</a></nav>
+    </div>
+  </div>
+  <main class="narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/split/">SplitLap / SPLIT</a> &rsaquo; <span>Video &amp; CSV Guide</span></nav>
+    
+    <header class="hero">
+      <div class="eyebrow">SPLITLAP / SPLIT TECHNICAL GUIDE &middot; EN / 中文</div>
+      <h1>Track-Day Onboard Video Debrief &amp; 14-Column Telemetry CSV Specification</h1>
+      <p class="lead">How to turn 5 minutes between track sessions into concrete lap-time gains using <a href="/split/">SplitLap (SPLIT)</a> — from plain GoPro/phone clips to full video + CSV telemetry sync.</p>
+      <div class="cta-row">
+        <a class="btn red" href="https://apps.apple.com/app/id6848413477">Get SplitLap on App Store &nearr;</a>
+        <a class="btn" href="/assets/split-csv-header.csv" download>Download CSV Header Template (.csv)</a>
+        <a class="btn" href="#zh">中文版规格 &darr;</a>
+      </div>
+    </header>
+
+    <h2>1. The 3-Step Between-Sessions Video Debrief</h2>
+    <ol>
+      <li><strong>Capture while memory is fresh:</strong> Import your MP4/MOV clip straight from Photos, Files, or "Open in SPLIT" (originals remain untouched). Step frame by frame to the single corner that felt unsettled or slow.</li>
+      <li><strong>Pin one Next-Session Focus:</strong> Tap <em>Remember This</em> to save the frame, corner number, braking reference marker, gear, and a quick voice memo (transcribed offline on-device). Pinning just 1 focus prevents cognitive overload on track.</li>
+      <li><strong>Verify on your next stint:</strong> Import the next session's clip and compare both runs side by side via <strong>Dual-Video Landmark Sync</strong> (stop A and B on the same brake board or kerb entry, then play in sync with &plusmn;1 frame nudging; GoPro MP4 clips with trusted GPMF tracks get automatic same-direction landmark suggestions).</li>
+    </ol>
+
+    <h2>2. Standard 14-Column Telemetry CSV Format</h2>
+    <p>For 3D Dual-Car Chase, Theoretical Limit Lap, and linked video + telemetry playback (live in <code>1.0.1</code> TestFlight), export one UTF-8 CSV per session/layout/car (up to 50 MiB / 500,000 samples). The first 10 columns are standard; the last 4 are optional:</p>
+    <pre><code>session_id,layout_id,vehicle_id,lap,valid,distance_m,elapsed_s,speed_kmh,x_m,y_m,video_time_s,throttle_pct,brake_bar,gear</code></pre>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Required</th>
+            <th>Units &amp; Rules</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>session_id</code>, <code>layout_id</code>, <code>vehicle_id</code></td><td>Required</td><td>Alphanumeric IDs (&le;64 chars, may include <code>.</code> <code>-</code> <code>_</code>); one session, layout &amp; vehicle per file</td></tr>
+          <tr><td><code>lap</code>, <code>valid</code></td><td>Required</td><td>Positive integer lap number; <code>1</code> for complete valid laps, <code>0</code> for out/in/traffic laps</td></tr>
+          <tr><td><code>distance_m</code></td><td>Required</td><td>Strictly increasing meters along a shared circuit reference line (adjacent spacing &le; 50 m)</td></tr>
+          <tr><td><code>elapsed_s</code></td><td>Required</td><td>Strictly increasing lap seconds starting from 0</td></tr>
+          <tr><td><code>speed_kmh</code></td><td>Required</td><td>Vehicle speed in km/h (mph/m/s supported via column mapping dialog)</td></tr>
+          <tr><td><code>x_m</code>, <code>y_m</code></td><td>Required (or GPS)</td><td>Local planar meters, OR substitute decimal-degree <code>latitude,longitude</code> columns for automatic planar projection</td></tr>
+          <tr><td><code>video_time_s</code></td><td>Optional</td><td>Seconds from frame 0 of the matching video file (not UTC/boot time); enables automatic offset verification (&le;10 ms tolerance)</td></tr>
+          <tr><td><code>throttle_pct</code>, <code>brake_bar</code>, <code>gear</code></td><td>Optional</td><td>Throttle (0–100%), brake pressure (bar), and gear channel displayed live during linked playback</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="/assets/split-csv-header.csv" download><strong>Download SPLIT-CSV-Header.csv &darr;</strong></a></p>
+
+    <h2>Technical FAQ</h2>
+    <div class="faq-item"><h3>What CSV columns does SplitLap accept for 3D chase and video-telemetry sync?</h3><p>SplitLap supports standard 10-column lap telemetry CSVs (session_id, layout_id, vehicle_id, lap, valid, distance_m, elapsed_s, speed_kmh, x_m, y_m) plus 4 optional columns (video_time_s, throttle_pct, brake_bar, gear). It also includes flexible column mapping for UTF-8 device CSVs using decimal-degree latitude and longitude.</p></div>
+<div class="faq-item"><h3>How does automatic video_time_s alignment work?</h3><p>When a telemetry CSV includes video_time_s (seconds from the first frame of the video file), SplitLap checks that at least three increasing points maintain a constant offset within 10 ms and relative drift under 0.1% before suggesting automatic alignment. Without timecodes, you simply pause on the start/finish line or any known lap time to sync manually (including negative offsets for mid-lap clips).</p></div>
+<div class="faq-item"><h3>What if my video is a standard phone or action-cam clip with no GPS or CSV?</h3><p>You do not need GPS or a CSV to review corners. Import any MP4/MOV, step frame by frame, capture reference frames with corner notes or offline voice memos, and compare two runs side by side by stopping both clips at the same visual landmark (such as a 100m brake board or kerb entry).</p></div>
+
+    <hr class="lang-divider" id="zh">
+    <div class="eyebrow">简体中文 &middot; 给车队/数据工程师的导出说明</div>
+    <h2>车载原片与逐点计时 CSV 文件要求</h2>
+    <p>需要同一车次、同一节的两份资料（先给两圈完整有效圈即可）：</p>
+    <ul>
+      <li><strong>车载视频原片（MP4 或 MOV）：</strong>尽量保留原始帧率与时间信息；GoPro MP4 保留内置 GPMF 通道可辅助自动对齐。</li>
+      <li><strong>逐点计时 CSV（UTF-8，不超过 50 MiB / 50 万行）：</strong>请勿使用单圈成绩汇总表代替逐点数据。支持保留原有列名在导入时核对映射，或直接采用 14 列标准表头（前 10 列必填，后 4 列可选）：<code>session_id,layout_id,vehicle_id,lap,valid,distance_m,elapsed_s,speed_kmh,x_m,y_m,video_time_s,throttle_pct,brake_bar,gear</code>。</li>
+      <li><strong>坐标与里程：</strong>若只有 GPS 经纬度，可用十进制度 <code>latitude,longitude</code> 替代 <code>x_m,y_m</code>；同节不同圈需使用同一赛道公共参考里程（相邻点不超过 50 米）。</li>
+      <li><strong>时间对齐：</strong>若填写 <code>video_time_s</code>，请使用自该视频第一帧起的秒数（非 UTC 或开机时间）；省略时也可在 App 内停到起点线或已知圈内秒数手动对齐（支持半圈负起点）。</li>
+    </ul>
+    <p><a href="/assets/split-csv-header.csv" download><strong>下载标准 CSV 表头模板 (split-csv-header.csv) &darr;</strong></a></p>
+    
+    <footer>
+      <div>&copy; 2026 Enci Wang &middot; Independent iOS Developer &middot; <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></div>
+      <div class="flinks">
+        <a href="/">All Apps</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

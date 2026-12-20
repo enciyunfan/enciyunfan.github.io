@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harmony Hub Local Control on iPhone &amp; iPad (Port 8088, No Cloud) — Keypane Guide</title>
+  <meta name="description" content="How to control a Logitech Harmony Hub locally on iOS over TCP port 8088 without cloud servers, including VLAN setup, live physical remote sync, and local JSON backups.">
+  <link rel="canonical" href="https://enciyunfan.github.io/keypane/harmony-hub-local-control/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Harmony Hub Local Control on iPhone &amp; iPad (Port 8088, No Cloud) — Keypane Guide">
+  <meta property="og:description" content="How to control a Logitech Harmony Hub locally on iOS over TCP port 8088 without cloud servers, including VLAN setup, live physical remote sync, and local JSON backups.">
+  <meta property="og:url" content="https://enciyunfan.github.io/keypane/harmony-hub-local-control/">
+  <meta property="og:image" content="https://enciyunfan.github.io/assets/icons/keypane.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Harmony Hub Local Control on iPhone &amp; iPad (Port 8088, No Cloud) — Keypane Guide">
+  <meta name="twitter:description" content="How to control a Logitech Harmony Hub locally on iOS over TCP port 8088 without cloud servers, including VLAN setup, live physical remote sync, and local JSON backups.">
+  <meta name="twitter:image" content="https://enciyunfan.github.io/assets/icons/keypane.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to Control a Logitech Harmony Hub Locally on iOS Over Port 8088 (No Cloud)",
+  "description": "Technical guide to keeping your Logitech Harmony Hub fast and usable on iPhone and iPad using local HTTP + WebSocket port 8088 with Keypane, including VLAN setup and JSON backup tips.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": [
+    "en",
+    "de"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://enciyunfan.github.io/#author",
+    "name": "Enci Wang",
+    "url": "https://enciyunfan.github.io/",
+    "email": "mailto:wecwinning@gmail.com",
+    "jobTitle": "Independent iOS Developer",
+    "sameAs": [
+      "https://github.com/enciyunfan",
+      "https://tilebird.club",
+      "https://pagefellow.top",
+      "https://www.starmeow.club"
+    ]
+  },
+  "about": {
+    "@id": "https://enciyunfan.github.io/keypane/#software"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does Keypane discover and talk to a Harmony Hub on the local network?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keypane sends an ephemeral local HTTP POST to port 8088 (setup.account?getProvisionInfo) to read only the hub's activeRemoteId (discarding email and accountId immediately at parse time), then opens a persistent local WebSocket on port 8088 for sub-100ms commands and live stateDigest notifications."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My home theater has 15+ devices and large activity lists — will WebSocket fail?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard URLSession WebSocket tasks default to a 1 MB receive limit, which can fail on large Harmony configs. Keypane explicitly raises the local WebSocket message limit to 4 MB so large living-room setups load cleanly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I set up Keypane if my iPhone and Harmony Hub are on separate VLANs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ensure your router firewall permits TCP port 8088 from your iPhone/iPad VLAN to the hub's static local IP, then tap Manual IP in Keypane and enter the hub's RFC 1918 IP address."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://enciyunfan.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Keypane",
+      "item": "https://enciyunfan.github.io/keypane/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Harmony Hub Local Control",
+      "item": "https://enciyunfan.github.io/keypane/harmony-hub-local-control/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Enci Wang &middot; Independent iOS Apps</a>
+      <nav class="topnav" aria-label="Main navigation"><a href="/">Home</a><a href="/wattpane/">Wattpane</a><a href="/keypane/" class="active">Keypane</a><a href="/pegcraft/">Pegcraft</a><a href="/split/">SplitLap / SPLIT</a><a href="/llms.txt">llms.txt</a></nav>
+    </div>
+  </div>
+  <main class="narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/keypane/">Keypane</a> &rsaquo; <span>Harmony Hub Local Control</span></nav>
+    
+    <header class="hero">
+      <div class="eyebrow">KEYPANE TECHNICAL GUIDE &middot; EN / DE</div>
+      <h1>Controlling Logitech Harmony Hub Locally on iPhone &amp; iPad (Port 8088)</h1>
+      <p class="lead">Why local HTTP + WebSocket control keeps discontinued Harmony Hubs fast, responsive, and resilient even without internet — and how <a href="/keypane/">Keypane</a> handles provisioning, live sync, and VLANs.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://apps.apple.com/app/id6847902021">Get Keypane on App Store &nearr;</a>
+        <a class="btn" href="/keypane/">Back to Keypane Overview</a>
+      </div>
+    </header>
+
+    <h2>1. Why Port 8088 Local Control Matters</h2>
+    <p>Logitech discontinued Harmony hardware years ago, leaving millions of living-room hubs reliant on aging cloud infrastructure and an outdated official mobile app. Fortunately, Harmony Hubs expose a fast local network interface on <strong>TCP port <code>8088</code></strong>:</p>
+    <ul>
+      <li><strong>Step 1 (Provisioning):</strong> Local HTTP <code>POST http://&lt;hub-ip&gt;:8088/</code> retrieves the hub's local <code>activeRemoteId</code>. Keypane immediately discards any account email or account ID returned by the hub — those fields do not even exist in Keypane's data model.</li>
+      <li><strong>Step 2 (WebSocket Session):</strong> Keypane opens <code>ws://&lt;hub-ip&gt;:8088/</code> to fetch the hub's saved activities/devices (supporting up to 4 MB payloads for large theaters), send instant button &amp; hold-to-repeat commands, and subscribe to live <code>stateDigest</code> notifications whenever someone picks up the physical remote.</li>
+      <li><strong>No XMPP port 5222 toggle required:</strong> Unlike legacy XMPP integrations, port 8088 works cleanly on stock firmware without cloud login.</li>
+    </ul>
+
+    <h2>2. Setup Checklist (2 Minutes)</h2>
+    <ol>
+      <li>Verify your Harmony Hub is powered on and connected to your home Wi-Fi (green solid LED).</li>
+      <li>Install <a href="https://apps.apple.com/app/id6847902021">Keypane</a> on your iPhone or iPad and grant iOS <strong>Local Network</strong> permission when prompted.</li>
+      <li>Select your auto-discovered hub, or tap <strong>Add by IP</strong> if your IoT devices live on a separate VLAN (allow TCP <code>8088</code> across VLANs; assign a DHCP reservation on your router so the hub's IP never changes).</li>
+      <li>Tip: Export a local <strong>JSON Configuration Backup</strong> inside Keypane Pro so you keep a clean local copy of every activity and device command list on your own device.</li>
+    </ol>
+
+    <h2>3. What Requires Original Software vs. What Keypane Handles Forever</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Handled 100% locally forever by Keypane:</strong> Switching activities, All Off, every button of every configured device, hold-to-repeat volume/navigation, Custom Mixed Decks, Widgets, Lock Screen, Control Center, Siri Shortcuts, and Cinema Table mode.</li>
+        <li><strong>Requires manufacturer tool:</strong> Adding a brand-new TV/AVR model to the hub's internal database or modifying hub-stored macro sequences.</li>
+      </ul>
+    </div>
+
+    <h2>Technical FAQ</h2>
+    <div class="faq-item"><h3>How does Keypane discover and talk to a Harmony Hub on the local network?</h3><p>Keypane sends an ephemeral local HTTP POST to port 8088 (setup.account?getProvisionInfo) to read only the hub's activeRemoteId (discarding email and accountId immediately at parse time), then opens a persistent local WebSocket on port 8088 for sub-100ms commands and live stateDigest notifications.</p></div>
+<div class="faq-item"><h3>My home theater has 15+ devices and large activity lists — will WebSocket fail?</h3><p>Standard URLSession WebSocket tasks default to a 1 MB receive limit, which can fail on large Harmony configs. Keypane explicitly raises the local WebSocket message limit to 4 MB so large living-room setups load cleanly.</p></div>
+<div class="faq-item"><h3>How do I set up Keypane if my iPhone and Harmony Hub are on separate VLANs?</h3><p>Ensure your router firewall permits TCP port 8088 from your iPhone/iPad VLAN to the hub's static local IP, then tap Manual IP in Keypane and enter the hub's RFC 1918 IP address.</p></div>
+
+    <hr class="lang-divider" id="de">
+    <div class="eyebrow">DEUTSCH &middot; LOKALE EINRICHTUNG (PORT 8088)</div>
+    <h2>Harmony Hub lokal im WLAN steuern — Kurzcheck</h2>
+    <ul>
+      <li><strong>Kein XMPP nötig:</strong> Keypane nutzt das lokale HTTP- &amp; WebSocket-Protokoll des Hubs auf <strong>Port 8088</strong> — direkt im Heimnetz, komplett ohne Cloud-Anmeldung.</li>
+      <li><strong>Feste IP empfohlen:</strong> Reserviere im Router (z.&nbsp;B. FRITZ!Box) eine feste lokale IP-Adresse für den Hub; bei getrennten VLANs TCP-Port <code>8088</code> freigeben und die IP manuell in Keypane eintragen.</li>
+      <li><strong>Datenschutz:</strong> Persönliche Kontofelder aus der Hub-Antwort werden direkt beim Einlesen verworfen. Öffentliche Internetadressen werden blockiert.</li>
+    </ul>
+    
+    <footer>
+      <div>&copy; 2026 Enci Wang &middot; Independent iOS Developer &middot; <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></div>
+      <div class="flinks">
+        <a href="/">All Apps</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

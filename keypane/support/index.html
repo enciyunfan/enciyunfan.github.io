@@ -3,45 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Keypane — Support & FAQ</title>
+  <title>Keypane — Support &amp; FAQ (EN / DE)</title>
+  <meta name="description" content="Support and troubleshooting for Keypane Local Hub Remote on iPhone and iPad.">
+  <link rel="canonical" href="https://enciyunfan.github.io/keypane/support/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Keypane — Support &amp; FAQ (EN / DE)">
+  <meta property="og:description" content="Support and troubleshooting for Keypane Local Hub Remote on iPhone and iPad.">
+  <meta property="og:url" content="https://enciyunfan.github.io/keypane/support/">
+  <meta property="og:image" content="https://enciyunfan.github.io/assets/icons/keypane.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Keypane — Support &amp; FAQ (EN / DE)">
+  <meta name="twitter:description" content="Support and troubleshooting for Keypane Local Hub Remote on iPhone and iPad.">
+  <meta name="twitter:image" content="https://enciyunfan.github.io/assets/icons/keypane.png">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Keypane work if Logitech Harmony cloud servers or my internet go down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Keypane communicates directly with your Harmony Hub over your local Wi-Fi network on port 8088 (HTTP + WebSocket). It never signs in to cloud servers and continues controlling your saved activities and devices completely offline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Keypane require enabling the old XMPP developer setting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Keypane uses the hub's standard local port 8088 HTTP/WebSocket protocol, so it works out of the box on hubs on the same local network without needing deprecated XMPP port 5222 setups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can Keypane do, and what are its honest limits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keypane starts and switches activities, runs All Off, syncs live state when someone uses the physical remote, sends every key of every configured device, builds Custom Decks mixing keys from multiple devices, supports Home/Lock Screen widgets, Control Center buttons, Siri Shortcuts, iPad Cinema Table mode, and local JSON config backups. Adding brand-new IR device brands or editing hub-stored activities still requires the manufacturer's original setup tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Keypane work across VLANs if auto-discovery cannot find my hub?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can enter your hub's local RFC 1918 IP address manually in Keypane. As long as your router allows TCP port 8088 between your iPhone/iPad subnet and the hub's VLAN, Keypane connects directly. Public Internet addresses are blocked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Keypane a subscription or one-time purchase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keypane is free forever for 1 real hub (start/switch activities, All Off, and full Demo Living Room). Keypane Pro is a single one-time purchase ($9.99 / €9.99) with Apple Family Sharing included — no subscription."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://enciyunfan.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Keypane",
+      "item": "https://enciyunfan.github.io/keypane/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Support",
+      "item": "https://enciyunfan.github.io/keypane/support/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="eyebrow">KEYPANE · SUPPORT</div>
-      <h1>Support & FAQ</h1>
-      <div class="muted">Fast, local Wi-Fi remote for compatible home-theater hubs on iPhone and iPad.</div>
-      <nav class="nav"><a href="/keypane/privacy/">Privacy Policy</a><a href="#de">Deutsch unten ↓</a></nav>
-    </header>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Enci Wang &middot; Independent iOS Apps</a>
+      <nav class="topnav" aria-label="Main navigation"><a href="/">Home</a><a href="/wattpane/">Wattpane</a><a href="/keypane/" class="active">Keypane</a><a href="/pegcraft/">Pegcraft</a><a href="/split/">SplitLap / SPLIT</a><a href="/llms.txt">llms.txt</a></nav>
+    </div>
+  </div>
+  <main class="narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/keypane/">Keypane</a> &rsaquo; <span>Support</span></nav>
     
-        <div class="card">
-          <strong>Need help?</strong> Email <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a> with your iOS version and hub details.
-        </div>
-        <h2>Frequently Asked Questions</h2>
-        <h3>How do I enable local control on my hub?</h3>
-        <p>Your hub must have its local developer / XMPP API enabled on port 8088 and be on the same Wi-Fi network as your iPhone or iPad. If auto-discovery doesn't find it (for example across VLANs), you can enter the hub's local IP address manually.</p>
-        <h3>Can I test Keypane before connecting a hub?</h3>
-        <p>Yes. Tap <strong>Explore Demo Living Room</strong> on the welcome screen to try activities, directional clickpad, hold-to-repeat volume, custom decks, Cinema Table, and both themes with a simulated living room.</p>
-        <h3>What can Keypane do (and not do)?</h3>
-        <p>Keypane starts and switches activities, turns everything off, sends every key of every configured device, and lets you build custom mixed decks locally. Adding brand-new IR devices or editing hub-stored activities still requires the manufacturer's original setup tool.</p>
-        <h3>Restore Purchase &amp; Family Sharing</h3>
-        <p>Go to <strong>Settings &rarr; Restore Purchase</strong>. Keypane Pro is a one-time purchase with Apple Family Sharing supported.</p>
-        <p class="muted">Disclaimer: Keypane is an independent local-network remote control app and is not affiliated with, endorsed by, or sponsored by Logitech.</p>
+            <header class="hero">
+              <div class="eyebrow">KEYPANE &middot; SUPPORT</div>
+              <h1>Support &amp; FAQ</h1>
+              <p class="lead">Fast, local Wi-Fi remote for compatible home-theater hubs on iPhone, iPad, and iPhone Duo.</p>
+              <nav class="subnav">
+                <a href="/keypane/">Product Overview</a>
+                <a href="/keypane/harmony-hub-local-control/">Local Port 8088 Guide</a>
+                <a href="/keypane/privacy/">Privacy Policy</a>
+                <a href="#de">Deutsch unten &darr;</a>
+              </nav>
+            </header>
+            <div class="card">
+              <strong>Need help?</strong> Email <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a> with your iOS version and hub details.
+            </div>
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item"><h3>Does Keypane work if Logitech Harmony cloud servers or my internet go down?</h3><p>Yes. Keypane communicates directly with your Harmony Hub over your local Wi-Fi network on port 8088 (HTTP + WebSocket). It never signs in to cloud servers and continues controlling your saved activities and devices completely offline.</p></div>
+<div class="faq-item"><h3>Does Keypane require enabling the old XMPP developer setting?</h3><p>No. Keypane uses the hub's standard local port 8088 HTTP/WebSocket protocol, so it works out of the box on hubs on the same local network without needing deprecated XMPP port 5222 setups.</p></div>
+<div class="faq-item"><h3>What can Keypane do, and what are its honest limits?</h3><p>Keypane starts and switches activities, runs All Off, syncs live state when someone uses the physical remote, sends every key of every configured device, builds Custom Decks mixing keys from multiple devices, supports Home/Lock Screen widgets, Control Center buttons, Siri Shortcuts, iPad Cinema Table mode, and local JSON config backups. Adding brand-new IR device brands or editing hub-stored activities still requires the manufacturer's original setup tool.</p></div>
+<div class="faq-item"><h3>Does Keypane work across VLANs if auto-discovery cannot find my hub?</h3><p>Yes. You can enter your hub's local RFC 1918 IP address manually in Keypane. As long as your router allows TCP port 8088 between your iPhone/iPad subnet and the hub's VLAN, Keypane connects directly. Public Internet addresses are blocked.</p></div>
+<div class="faq-item"><h3>Is Keypane a subscription or one-time purchase?</h3><p>Keypane is free forever for 1 real hub (start/switch activities, All Off, and full Demo Living Room). Keypane Pro is a single one-time purchase ($9.99 / €9.99) with Apple Family Sharing included — no subscription.</p></div>
+            <h3>Restore Purchase &amp; Family Sharing</h3>
+            <p>Go to <strong>Settings &rarr; Restore Purchase</strong>. Keypane Pro is a one-time purchase with Apple Family Sharing supported.</p>
+            <p class="muted">Disclaimer: Keypane is an independent local-network remote control app compatible with Harmony Hub (port 8088) and is not affiliated with, endorsed by, or sponsored by Logitech.</p>
 
-        <hr class="lang-divider" id="de">
-        <div class="eyebrow">DEUTSCH · HILFE &amp; FAQ</div>
-        <h2>Häufige Fragen zu Keypane</h2>
-        <h3>Voraussetzungen im Heimnetz</h3>
-        <p>Dein Hub muss im selben WLAN erreichbar sein und die lokale Schnittstelle (XMPP / Port 8088) aktiviert haben. Alternativ kannst du die lokale IP-Adresse direkt eingeben.</p>
-        <h3>Demo-Wohnzimmer</h3>
-        <p>Tippe beim Start auf <strong>Demo-Wohnzimmer ausprobieren</strong>, um Steuerkreuz, Lautstärke mit Gedrückthalten, Kinotisch und eigene Decks ohne Hardware zu testen.</p>
-        <h3>Kauf wiederherstellen</h3>
-        <p>Unter <strong>Einstellungen &rarr; Kauf wiederherstellen</strong>. Einmaliger Kauf mit Familienfreigabe, kein Abo.</p>
-        <p class="muted">Kontakt: <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a>. Unabhängige lokale Fernbedienungs-App; nicht mit Logitech verbunden.</p>
-        
+            <hr class="lang-divider" id="de">
+            <div class="eyebrow">DEUTSCH &middot; HILFE &amp; FAQ</div>
+            <h2>Häufige Fragen zu Keypane</h2>
+            <div class="faq-item"><h3>Funktioniert Keypane auch ohne Internet oder Hersteller-Cloud?</h3><p>Ja. Keypane spricht direkt lokal im WLAN über Port 8088 (HTTP & WebSocket) mit deinem Harmony Hub. Kein Cloud-Login, kein Warten auf entfernte Server — funktioniert auch bei Internetausfall.</p></div>
+<div class="faq-item"><h3>Kann ich mit Keypane neue IR-Geräte anlegen?</h3><p>Ehrliche Grenze: Keypane steuert alle bereits auf dem Hub gespeicherten Aktionen und Geräte inkl. aller Einzeltasten und eigener gemischter Decks. Das Hinzufügen neuer Gerätemarken oder Bearbeiten der Hub-Programmierung erfordert weiterhin das Hersteller-Werkzeug.</p></div>
+<div class="faq-item"><h3>Unterstützt Keypane Pro die Apple Familienfreigabe?</h3><p>Ja. Keypane Pro ist ein einmaliger Kauf (€9,99) ohne Abo inklusive Apple Familienfreigabe — ideal für gemeinsam genutzte Wohnzimmer-Geräte.</p></div>
+            <h3>Kauf wiederherstellen</h3>
+            <p>Unter <strong>Einstellungen &rarr; Kauf wiederherstellen</strong>. Einmaliger Kauf mit Familienfreigabe, kein Abo.</p>
+            <p class="muted">Kontakt: <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a>. Unabhängige lokale Fernbedienungs-App; nicht mit Logitech verbunden.</p>
+            
     <footer>
-      &copy; 2026 Enci Wang &middot; Contact: <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a> &middot; <a href="/">All Apps</a>
+      <div>&copy; 2026 Enci Wang &middot; Independent iOS Developer &middot; <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></div>
+      <div class="flinks">
+        <a href="/">All Apps</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
     </footer>
   </main>
 </body>

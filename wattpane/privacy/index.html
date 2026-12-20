@@ -4,45 +4,99 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wattpane — Privacy Policy / Datenschutzerklärung</title>
+  <meta name="description" content="Wattpane collects zero personal data. Read-only local LAN communication, no cloud, no account, no tracking.">
+  <link rel="canonical" href="https://enciyunfan.github.io/wattpane/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wattpane — Privacy Policy / Datenschutzerklärung">
+  <meta property="og:description" content="Wattpane collects zero personal data. Read-only local LAN communication, no cloud, no account, no tracking.">
+  <meta property="og:url" content="https://enciyunfan.github.io/wattpane/privacy/">
+  <meta property="og:image" content="https://enciyunfan.github.io/assets/icons/wattpane.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wattpane — Privacy Policy / Datenschutzerklärung">
+  <meta name="twitter:description" content="Wattpane collects zero personal data. Read-only local LAN communication, no cloud, no account, no tracking.">
+  <meta name="twitter:image" content="https://enciyunfan.github.io/assets/icons/wattpane.png">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://enciyunfan.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Wattpane",
+      "item": "https://enciyunfan.github.io/wattpane/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Privacy Policy",
+      "item": "https://enciyunfan.github.io/wattpane/privacy/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="eyebrow">WATTPANE · PRIVACY POLICY</div>
-      <h1>Privacy Policy</h1>
-      <div class="muted">Effective December 16, 2026 · Gültig ab 16. Dezember 2026</div>
-      <nav class="nav"><a href="/wattpane/support/">Support</a><a href="#de">Deutsch unten ↓</a></nav>
-    </header>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Enci Wang &middot; Independent iOS Apps</a>
+      <nav class="topnav" aria-label="Main navigation"><a href="/">Home</a><a href="/wattpane/" class="active">Wattpane</a><a href="/keypane/">Keypane</a><a href="/pegcraft/">Pegcraft</a><a href="/split/">SplitLap / SPLIT</a><a href="/llms.txt">llms.txt</a></nav>
+    </div>
+  </div>
+  <main class="narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/wattpane/">Wattpane</a> &rsaquo; <span>Privacy Policy</span></nav>
     
-        <div class="card">
-          <strong>Summary:</strong> Wattpane does <strong>not</strong> collect, transmit, store, or share any personal data. No account, no cloud server, no analytics, and no third-party tracking SDKs.
-        </div>
-        <h2>1. Data Not Collected</h2>
-        <p>Wattpane runs exclusively on your iPhone or iPad and communicates read-only with solar inverters, home batteries, and EV wallboxes on your own local network (LAN / Wi-Fi). Your device addresses, local credentials, energy history, and tariff settings stay strictly on your device.</p>
-        <h2>2. Local Network Permission</h2>
-        <p>iOS asks for Local Network permission so Wattpane can discover and read power data from devices on your home Wi-Fi (such as local HTTP/HTTPS JSON or Modbus TCP endpoints). Wattpane refuses public Internet addresses and never sends your readings to any external server.</p>
-        <h2>3. In-App Purchases</h2>
-        <p>Optional one-time Pro upgrades are processed exclusively by Apple through StoreKit. We never see your payment details or Apple Account.</p>
-        <h2>4. Diagnostic &amp; CSV Exports</h2>
-        <p>If you choose to export a CSV log or diagnostic snapshot via the iOS Share Sheet, you decide where it goes. Diagnostic exports automatically redact tokens, serial numbers, MAC addresses, and public IP addresses before leaving the app.</p>
-        <h2>5. Contact</h2>
-        <p>Questions about privacy? Email <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a>.</p>
+            <header class="hero">
+              <div class="eyebrow">WATTPANE &middot; PRIVACY POLICY</div>
+              <h1>Privacy Policy</h1>
+              <p class="lead">Effective December 16, 2026 &middot; Updated December 20, 2026 &middot; Gültig ab 16. Dezember 2026</p>
+              <nav class="subnav">
+                <a href="/wattpane/">Product Overview</a>
+                <a href="/wattpane/support/">Support</a>
+                <a href="#de">Deutsch unten &darr;</a>
+              </nav>
+            </header>
+            <div class="card tldr">
+              <strong>Summary:</strong> Wattpane does <strong>not</strong> collect, transmit, store, or share any personal data. No account, no cloud server, no analytics, and no third-party tracking SDKs.
+            </div>
+            <h2>1. Data Not Collected</h2>
+            <p>Wattpane runs exclusively on your iPhone or iPad and communicates read-only with solar inverters, home batteries, and EV wallboxes on your own local network (LAN / Wi-Fi). Your device addresses, local credentials (Keychain), energy history, and tariff settings stay strictly on your device.</p>
+            <h2>2. Local Network Permission</h2>
+            <p>iOS asks for Local Network permission so Wattpane can discover and read power data from devices on your home Wi-Fi (such as local HTTP/HTTPS JSON or Modbus TCP endpoints). Wattpane refuses public Internet addresses and never sends your readings to any external server.</p>
+            <h2>3. In-App Purchases</h2>
+            <p>Optional one-time Pro upgrades are processed exclusively by Apple through StoreKit. We never see your payment details or Apple Account.</p>
+            <h2>4. Diagnostic &amp; CSV Exports</h2>
+            <p>If you choose to export a CSV log or diagnostic snapshot via the iOS Share Sheet, you decide where it goes. Diagnostic exports automatically redact tokens, serial numbers, MAC addresses, and public IP addresses before leaving the app.</p>
+            <h2>5. Contact</h2>
+            <p>Questions about privacy? Email <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a>.</p>
 
-        <hr class="lang-divider" id="de">
-        <div class="eyebrow">DEUTSCH · DATENSCHUTZERKLÄRUNG</div>
-        <h2>Datenschutz bei Wattpane</h2>
-        <p>Wattpane erhebt, speichert, überträgt oder teilt <strong>keinerlei personenbezogene Daten</strong>. Es gibt kein Benutzerkonto, keine Cloud-Server, keine Analyse-Tools und kein Tracking.</p>
-        <ul>
-          <li><strong>Lokales Netzwerk:</strong> Die App liest Energiedaten ausschließlich lesend (Read-only) von Wechselrichtern, Speichern und Wallboxen in deinem eigenen Heimnetz (WLAN/LAN). Öffentliche Internetadressen werden abgelehnt.</li>
-          <li><strong>Lokale Speicherung:</strong> Geräteeinstellungen, Verlaufsdaten und Stromtarife verbleiben ausschließlich lokal auf deinem iPhone oder iPad.</li>
-          <li><strong>In-App-Kauf:</strong> Der einmalige Pro-Kauf wird ausschließlich über Apple StoreKit abgewickelt.</li>
-          <li><strong>Export:</strong> Wenn du freiwillig CSV-Daten oder einen Diagnose-Schnappschuss teilst, werden Token, Seriennummern, MAC-Adressen und öffentliche IP-Adressen vorab automatisch geschwärzt.</li>
-        </ul>
-        <p>Kontakt: <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></p>
-        
+            <hr class="lang-divider" id="de">
+            <div class="eyebrow">DEUTSCH &middot; DATENSCHUTZERKLÄRUNG</div>
+            <h2>Datenschutz bei Wattpane</h2>
+            <p>Wattpane erhebt, speichert, überträgt oder teilt <strong>keinerlei personenbezogene Daten</strong>. Es gibt kein Benutzerkonto, keine Cloud-Server, keine Analyse-Tools und kein Tracking.</p>
+            <ul>
+              <li><strong>Lokales Netzwerk:</strong> Die App liest Energiedaten ausschließlich lesend (Read-only) von Wechselrichtern, Speichern und Wallboxen in deinem eigenen Heimnetz (WLAN/LAN). Öffentliche Internetadressen werden abgelehnt.</li>
+              <li><strong>Lokale Speicherung:</strong> Geräteeinstellungen, Zugangs-Token (Keychain), Verlaufsdaten und Stromtarife verbleiben ausschließlich lokal auf deinem iPhone oder iPad.</li>
+              <li><strong>In-App-Kauf:</strong> Der einmalige Pro-Kauf wird ausschließlich über Apple StoreKit abgewickelt.</li>
+              <li><strong>Export:</strong> Wenn du freiwillig CSV-Daten oder einen Diagnose-Schnappschuss teilst, werden Token, Seriennummern, MAC-Adressen und öffentliche IP-Adressen vorab automatisch geschwärzt.</li>
+            </ul>
+            <p>Kontakt: <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></p>
+            
     <footer>
-      &copy; 2026 Enci Wang &middot; Contact: <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a> &middot; <a href="/">All Apps</a>
+      <div>&copy; 2026 Enci Wang &middot; Independent iOS Developer &middot; <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></div>
+      <div class="flinks">
+        <a href="/">All Apps</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
     </footer>
   </main>
 </body>

@@ -1,0 +1,31 @@
+# Enci Wang — Independent Local-First iOS Apps
+
+> Official product hub, hardware protocol documentation, and privacy policies for independent iOS developer Enci Wang. Specializes in offline-first, local-network, zero-tracking native iOS/iPadOS/iPhone Duo utilities and deterministic rule-engine games with honest one-time or free pricing.
+
+Contact: wecwinning@gmail.com
+Developer Hub: https://enciyunfan.github.io/
+Full Markdown Reference: https://enciyunfan.github.io/llms-full.txt
+
+## Local-First Flagship Apps
+
+- [Wattpane: Local Solar Display](https://enciyunfan.github.io/wattpane/): Read-only local LAN solar, home battery, and EV wallbox display for iPhone, iPad Wall Kiosk, and iPhone Duo (EN/DE). Supports Fronius Solar API v1, KOSTAL Modbus TCP 1502, go-e Charger API v2/v1, and sonnenBatterie API v2. Free + $12.99 / €12.99 one-time Pro. App Store: https://apps.apple.com/app/id6847901815
+- [Wattpane Supported Inverters & LAN API Guide](https://enciyunfan.github.io/wattpane/supported-inverters/): Technical setup instructions for Fronius (incl. GEN24 >=1.35.4 self-signed HTTPS), KOSTAL Plenticore port 1502, go-e Charger v2/v1, sonnenBatterie Keychain Auth-Token, and EV load deduplication.
+- [Keypane: Local Hub Remote](https://enciyunfan.github.io/keypane/): Direct local Wi-Fi remote for Logitech Harmony Hub on TCP port 8088 (HTTP + WebSocket, no cloud, works offline). Custom Decks, Siri Shortcuts, Control Center, widgets, iPad Cinema Table (EN/DE). Free + $9.99 one-time Pro with Family Sharing. App Store: https://apps.apple.com/app/id6847902021
+- [Keypane Harmony Hub Local Control Guide](https://enciyunfan.github.io/keypane/harmony-hub-local-control/): Technical port-8088 provisioning and WebSocket guide, live physical remote state sync, VLAN manual IP setup, and honest scope limits.
+- [Pegcraft: Cribbage & Coach](https://enciyunfan.github.io/pegcraft/): 100% offline heirloom 121-hole cribbage board with verifiable Fisher-Yates fair shuffling, exact 46-cut expected-value discard coaching, Daily Hand, and Muggins Camp (EN). Zero ads. Free + $14.99 one-time Coaching with Family Sharing. App Store: https://apps.apple.com/app/id6847902274
+- [Pegcraft Cribbage Discard Math Guide](https://enciyunfan.github.io/pegcraft/cribbage-discard-guide/): How exact 46-cut hand EV combines with empirical crib tables across all 15 discards, plus inspectable fair shuffle seeds.
+- [SplitLap / SPLIT — Offline Motorsport Video & Lap Review](https://enciyunfan.github.io/split/): 100% free, 100% offline track-day review app (EN / Simplified Chinese). MP4/MOV & GoPro GPMF onboard review, corner notes with offline voice transcription, dual-video landmark sync, 3D chase vs Theoretical Limit Lap, on-device OCR, and Season Yearbooks. App Store: https://apps.apple.com/app/id6848413477 | TestFlight (1.0.1 beta): https://testflight.apple.com/join/A9KHASpH
+- [SplitLap / SPLIT Video & 14-Column Telemetry CSV Guide](https://enciyunfan.github.io/split/onboard-video-csv-guide/): Between-sessions debrief workflow, GoPro GPMF alignment, and downloadable 14-column telemetry CSV header template.
+
+## Other Apps by Enci Wang (Dedicated Domains)
+
+- [Tilebird: American Mahjong](https://tilebird.club): Interactive American Mah Jongg lessons, Charleston & Call-or-Pass drills, 2026 Standard Card, and solo/friend tables. App Store: https://apps.apple.com/app/id6831696235
+- [Pagefellow: Classic Book Club](https://pagefellow.top): Spoiler-free classic book reader with chapter-by-chapter Book Maps, recaps, character conversations, quizzes, and DRM-free EPUB/PDF import. App Store: https://apps.apple.com/app/id6824235762
+- [StarMeow: Cat Tarot Reading](https://www.starmeow.club): Reflective cat tarot companion, daily card check-ins, journal, and birth chart explanations. App Store: https://apps.apple.com/app/id6810657068
+
+## Support & Privacy Policies
+
+- [Wattpane Support (EN/DE)](https://enciyunfan.github.io/wattpane/support/) & [Privacy](https://enciyunfan.github.io/wattpane/privacy/)
+- [Keypane Support (EN/DE)](https://enciyunfan.github.io/keypane/support/) & [Privacy](https://enciyunfan.github.io/keypane/privacy/)
+- [Pegcraft Support](https://enciyunfan.github.io/pegcraft/support/) & [Privacy](https://enciyunfan.github.io/pegcraft/privacy/)
+- [SplitLap / SPLIT Support (ZH/EN)](https://enciyunfan.github.io/split/support/) & [Privacy](https://enciyunfan.github.io/split/privacy/)

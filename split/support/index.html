@@ -1,44 +1,145 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SPLIT 赛车复盘 — 技术支持 / Support</title>
+  <title>SPLIT · 赛道视频与圈速复盘 (SplitLap) — 技术支持 / Support</title>
+  <meta name="description" content="Bilingual support, video/CSV format FAQ, and TestFlight access for SplitLap (SPLIT · 赛道视频与圈速复盘).">
+  <link rel="canonical" href="https://enciyunfan.github.io/split/support/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SPLIT · 赛道视频与圈速复盘 (SplitLap) — 技术支持 / Support">
+  <meta property="og:description" content="Bilingual support, video/CSV format FAQ, and TestFlight access for SplitLap (SPLIT · 赛道视频与圈速复盘).">
+  <meta property="og:url" content="https://enciyunfan.github.io/split/support/">
+  <meta property="og:image" content="https://enciyunfan.github.io/assets/icons/split.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SPLIT · 赛道视频与圈速复盘 (SplitLap) — 技术支持 / Support">
+  <meta name="twitter:description" content="Bilingual support, video/CSV format FAQ, and TestFlight access for SplitLap (SPLIT · 赛道视频与圈速复盘).">
+  <meta name="twitter:image" content="https://enciyunfan.github.io/assets/icons/split.png">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is SplitLap (SPLIT) really free and 100% offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. SplitLap (SPLIT · 赛道视频与圈速复盘) is 100% free with zero in-app purchases, zero ads, zero accounts, and Data Not Collected. All onboard videos, telemetry CSVs, voice notes, 3D chase renders, and season yearbooks stay strictly on your iPhone or iPad."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does SplitLap compare to a Garmin Catalyst, RaceChrono, or AiM RaceStudio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Garmin Catalyst ($1,000 hardware) and RaceChrono focus on in-car live recording and hardware logging. SplitLap focuses on fast, zero-friction paddock debriefing after you step out of the car: import any GoPro/phone MP4 or MOV video, pin one Next-Session Focus corner with frame + voice memo, align two videos by visual landmark (or GoPro GPMF GPS), or replay lap timing CSVs in 3D against your Theoretical Limit Lap — without desktop software or Bluetooth setup hassles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does SplitLap read GoPro GPS telemetry directly from MP4 files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. SplitLap natively parses embedded GoPro GPMF GPS tracks inside standard MP4 files without modifying the original video. When two videos both have trusted GoPro GPS tracks, SplitLap automatically suggests matching visual landmarks along the same driving direction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export 3D chase clips or video highlights safely for sharing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can export local 3D dual-car chase clips or 15-second black-red HUD highlight clips directly on your device. SplitLap automatically strips original GPS location and device metadata from exported videos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can drivers in China Mainland install SplitLap?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SplitLap v1.0 is live across 174 App Store regions worldwide (including Hong Kong, US, Taiwan, Europe). Drivers using a China Mainland Apple ID can install the latest 1.0.1 build directly via Apple's official TestFlight public link (no UDID needed): https://testflight.apple.com/join/A9KHASpH."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://enciyunfan.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SplitLap / SPLIT",
+      "item": "https://enciyunfan.github.io/split/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Support",
+      "item": "https://enciyunfan.github.io/split/support/"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="eyebrow">SPLIT 赛车复盘 · 技术支持 / SUPPORT</div>
-      <h1>技术支持与常见问题</h1>
-      <div class="muted">本机优先的赛车视频复盘、弯道笔记、两段地标对比、3D 追逐与赛季年鉴。</div>
-      <nav class="nav"><a href="/split/privacy/">隐私政策 / Privacy</a><a href="#en">English below ↓</a></nav>
-    </header>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Enci Wang &middot; Independent iOS Apps</a>
+      <nav class="topnav" aria-label="Main navigation"><a href="/">Home</a><a href="/wattpane/">Wattpane</a><a href="/keypane/">Keypane</a><a href="/pegcraft/">Pegcraft</a><a href="/split/" class="active">SplitLap / SPLIT</a><a href="/llms.txt">llms.txt</a></nav>
+    </div>
+  </div>
+  <main class="narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/split/">SplitLap / SPLIT</a> &rsaquo; <span>Support</span></nav>
     
-        <div class="card">
-          <strong>需要帮助或提交建议？</strong> 请发邮件至 <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a>，附上你的机型、系统版本与简短说明，我们会尽快回复。
-        </div>
-        <h2>常见问题</h2>
-        <h3>支持导入哪些视频和数据文件？</h3>
-        <p>支持从系统相册、文件 App 或其他 App 的「用 SPLIT 打开」导入常见 MP4 / MOV 车载视频（原生支持解析 GoPro MP4 内的 GPMF 位置通道），支持标准计时 CSV 与通用列映射导入，也支持导入赛程/成绩 PDF 或截图进行本机 OCR 识别，以及接收好友分享的 <code>.json</code> 选段挑战包。</p>
-        <h3>两段视频对比怎么对齐？</h3>
-        <p>选定两段视频后，先在视频 A 停到清晰地标（如刹车牌、路肩起点），再在视频 B 停到同一地标即可联动播放并逐帧微调。若两段视频均带有可信 GoPro 定位通道，SPLIT 还会按同向位置自动建议对齐点。</p>
-        <h3>没有真实数据可以先体验吗？</h3>
-        <p>可以。首次打开即可选择「用模拟记录试一次」，或在首页点击 3D 黑红 GT 展车直接体验 3D 追逐演示。所有模拟资料与你的个人档案完全隔离，随时可退出或重置。</p>
-        <h3>数据会占很多空间吗？</h3>
-        <p>进入「我的 &rarr; 资料管理」即可查看原件占用、SHA-256 指纹去重、无引用可释放空间，并可一键清理无引用的缩略图与导出缓存，绝不误删原件。</p>
+            <header class="hero">
+              <div class="eyebrow">SPLIT · 赛道视频与圈速复盘 &middot; 技术支持 / SUPPORT</div>
+              <h1>技术支持与常见问题</h1>
+              <p class="lead">本机优先的赛车视频复盘、弯道笔记、两段地标对比、3D 追逐与赛季年鉴。</p>
+              <nav class="subnav">
+                <a href="/split/">产品总览 / Overview</a>
+                <a href="/split/onboard-video-csv-guide/">视频与 CSV 格式规范</a>
+                <a href="/split/privacy/">隐私政策 / Privacy</a>
+                <a href="#en">English below &darr;</a>
+              </nav>
+            </header>
+            <div class="card">
+              <strong>需要帮助或提交建议？</strong> 请发邮件至 <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a>，附上你的机型、系统版本与简短说明，我们会尽快回复。
+            </div>
+            <h2>常见问题（中文）</h2>
+            <div class="faq-item"><h3>SPLIT（SplitLap）收费吗？需要联网或注册账号吗？</h3><p>完全免费，无内购、无订阅、无广告、无需注册账号。所有车载视频、计时 CSV、语音笔记、3D 追逐短片和赛季年鉴都在 iPhone / iPad 本机离线完成，不收集任何个人数据。</p></div>
+<div class="faq-item"><h3>没有外部计时器，只有普通 GoPro 或手机车载视频能用吗？</h3><p>完全可以。直接导入普通 MP4 / MOV 视频即可逐帧回看、「记住这里」截帧记刹车点、录下车语音转文字、钉选「下节重点」，并通过手动选同一地标（如刹车牌、路肩起点）实现两段视频联动播放与 ±1 帧微调；如果原片是 GoPro MP4，还能自动解析内置 GPMF 定位通道辅助建议对齐点。</p></div>
+<div class="faq-item"><h3>中国大陆 Apple ID 怎么安装体验？</h3><p>目前 1.0 正式版已在海外 174 个国家/地区 App Store 上架；使用中国大陆 Apple ID 的车手可直接通过苹果官方 TestFlight 公开链接安装最新 1.0.1 公测版（免 UDID，含车载原片与计时 CSV 联动复盘及可选 HUD 短片导出）：https://testflight.apple.com/join/A9KHASpH。</p></div>
+            <h3>数据会占很多空间吗？</h3>
+            <p>进入「我的 &rarr; 资料管理」即可查看原件占用、SHA-256 指纹去重、无引用可释放空间，并可一键清理无引用的缩略图与导出缓存，绝不误删原件。</p>
 
-        <hr class="lang-divider" id="en">
-        <div class="eyebrow">ENGLISH · SUPPORT &amp; FAQ</div>
-        <h2>SPLIT Racing Review — Support</h2>
-        <p>Need help or want to share a sample telemetry format? Contact <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a>.</p>
-        <h3>What formats are supported?</h3>
-        <p>Standard MP4/MOV onboard videos (including native GoPro GPMF GPS track parsing), lap timing CSV files with flexible column mapping, local OCR for schedule/results PDFs and screenshots, and <code>.json</code> segment challenge packets.</p>
-        <h3>Does SPLIT require an account or internet connection?</h3>
-        <p>No. Everything — video review, frame stepping, dual landmark comparison, 3D chase replay, HUD clip export, voice transcription, and season yearbooks — works completely offline on your device.</p>
-        
+            <hr class="lang-divider" id="en">
+            <div class="eyebrow">ENGLISH &middot; SUPPORT &amp; FAQ</div>
+            <h2>SplitLap (SPLIT) — Support</h2>
+            <p>Need help or want to share a sample telemetry CSV format? Contact <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a>.</p>
+            <div class="faq-item"><h3>Is SplitLap (SPLIT) really free and 100% offline?</h3><p>Yes. SplitLap (SPLIT · 赛道视频与圈速复盘) is 100% free with zero in-app purchases, zero ads, zero accounts, and Data Not Collected. All onboard videos, telemetry CSVs, voice notes, 3D chase renders, and season yearbooks stay strictly on your iPhone or iPad.</p></div>
+<div class="faq-item"><h3>How does SplitLap compare to a Garmin Catalyst, RaceChrono, or AiM RaceStudio?</h3><p>Garmin Catalyst ($1,000 hardware) and RaceChrono focus on in-car live recording and hardware logging. SplitLap focuses on fast, zero-friction paddock debriefing after you step out of the car: import any GoPro/phone MP4 or MOV video, pin one Next-Session Focus corner with frame + voice memo, align two videos by visual landmark (or GoPro GPMF GPS), or replay lap timing CSVs in 3D against your Theoretical Limit Lap — without desktop software or Bluetooth setup hassles.</p></div>
+<div class="faq-item"><h3>Does SplitLap read GoPro GPS telemetry directly from MP4 files?</h3><p>Yes. SplitLap natively parses embedded GoPro GPMF GPS tracks inside standard MP4 files without modifying the original video. When two videos both have trusted GoPro GPS tracks, SplitLap automatically suggests matching visual landmarks along the same driving direction.</p></div>
+<div class="faq-item"><h3>Can I export 3D chase clips or video highlights safely for sharing?</h3><p>Yes. You can export local 3D dual-car chase clips or 15-second black-red HUD highlight clips directly on your device. SplitLap automatically strips original GPS location and device metadata from exported videos.</p></div>
+<div class="faq-item"><h3>How can drivers in China Mainland install SplitLap?</h3><p>SplitLap v1.0 is live across 174 App Store regions worldwide (including Hong Kong, US, Taiwan, Europe). Drivers using a China Mainland Apple ID can install the latest 1.0.1 build directly via Apple's official TestFlight public link (no UDID needed): https://testflight.apple.com/join/A9KHASpH.</p></div>
+            
     <footer>
-      &copy; 2026 Enci Wang &middot; Contact: <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a> &middot; <a href="/">All Apps</a>
+      <div>&copy; 2026 Enci Wang &middot; Independent iOS Developer &middot; <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></div>
+      <div class="flinks">
+        <a href="/">All Apps</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
     </footer>
   </main>
 </body>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wattpane Supported Inverters &amp; LAN APIs — Fronius, KOSTAL, go-e Charger, sonnenBatterie</title>
+  <meta name="description" content="Complete local LAN setup guide for Wattpane: Fronius Solar API v1 (GEN24 &gt;=1.35.4), KOSTAL Modbus TCP port 1502, go-e Charger API v2/v1, and sonnenBatterie Read API v2.">
+  <link rel="canonical" href="https://enciyunfan.github.io/wattpane/supported-inverters/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wattpane Supported Inverters &amp; LAN APIs — Fronius, KOSTAL, go-e Charger, sonnenBatterie">
+  <meta property="og:description" content="Complete local LAN setup guide for Wattpane: Fronius Solar API v1 (GEN24 &gt;=1.35.4), KOSTAL Modbus TCP port 1502, go-e Charger API v2/v1, and sonnenBatterie Read API v2.">
+  <meta property="og:url" content="https://enciyunfan.github.io/wattpane/supported-inverters/">
+  <meta property="og:image" content="https://enciyunfan.github.io/assets/icons/wattpane.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wattpane Supported Inverters &amp; LAN APIs — Fronius, KOSTAL, go-e Charger, sonnenBatterie">
+  <meta name="twitter:description" content="Complete local LAN setup guide for Wattpane: Fronius Solar API v1 (GEN24 &gt;=1.35.4), KOSTAL Modbus TCP port 1502, go-e Charger API v2/v1, and sonnenBatterie Read API v2.">
+  <meta name="twitter:image" content="https://enciyunfan.github.io/assets/icons/wattpane.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Local Solar Monitoring Without Cloud: Fronius, KOSTAL, go-e Charger & sonnenBatterie Setup Guide",
+  "description": "Technical setup reference for local read-only LAN solar monitoring on iOS using Fronius Solar API v1, KOSTAL Modbus TCP port 1502, go-e Charger HTTP API v2/v1, and sonnenBatterie API v2.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": [
+    "en",
+    "de"
+  ],
+  "author": {
+    "@type": "Person",
+    "@id": "https://enciyunfan.github.io/#author",
+    "name": "Enci Wang",
+    "url": "https://enciyunfan.github.io/",
+    "email": "mailto:wecwinning@gmail.com",
+    "jobTitle": "Independent iOS Developer",
+    "sameAs": [
+      "https://github.com/enciyunfan",
+      "https://tilebird.club",
+      "https://pagefellow.top",
+      "https://www.starmeow.club"
+    ]
+  },
+  "about": {
+    "@id": "https://enciyunfan.github.io/wattpane/#software"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Fronius GEN24 redirect to HTTPS with a self-signed certificate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Starting with Fronius GEN24 firmware 1.35.4, local Solar API requests over HTTP may redirect to HTTPS using the inverter's local self-signed certificate. Wattpane supports local trust-on-first-use (TOFU) certificate pinning for private LAN hosts without disabling TLS security globally."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I enable Modbus TCP on a KOSTAL Plenticore inverter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open your KOSTAL inverter's local web interface, navigate to Settings -> Modbus / SunSpec (TCP), enable Modbus TCP (default port 1502, SunSpec/Kostal mode), save, and enter the inverter's local LAN IP and Unit ID (usually 71) in Wattpane."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Wattpane prevent double-counting EV charging in house load?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When you combine a solar inverter (which measures total grid/house consumption including the EV charger) with a go-e Charger wallbox in Wattpane Pro, Wattpane subtracts live wallbox power from total load so Household Load and EV Charging are displayed cleanly as separate branches."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I view my home solar screen remotely when away from home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wattpane intentionally refuses public Internet addresses for security. If you want remote access, connect back to your home router via your own private VPN (such as the WireGuard iOS app to a FRITZ!Box or UniFi gateway) so traffic stays inside your private LAN subnet."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://enciyunfan.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Wattpane",
+      "item": "https://enciyunfan.github.io/wattpane/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Supported Inverters & APIs",
+      "item": "https://enciyunfan.github.io/wattpane/supported-inverters/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Enci Wang &middot; Independent iOS Apps</a>
+      <nav class="topnav" aria-label="Main navigation"><a href="/">Home</a><a href="/wattpane/" class="active">Wattpane</a><a href="/keypane/">Keypane</a><a href="/pegcraft/">Pegcraft</a><a href="/split/">SplitLap / SPLIT</a><a href="/llms.txt">llms.txt</a></nav>
+    </div>
+  </div>
+  <main class="narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/wattpane/">Wattpane</a> &rsaquo; <span>Supported Inverters &amp; APIs</span></nav>
+    
+    <header class="hero">
+      <div class="eyebrow">WATTPANE TECHNICAL GUIDE &middot; EN / DE</div>
+      <h1>Local Solar &amp; EV Wallbox LAN Setup Guide (Fronius, KOSTAL, go-e, sonnen)</h1>
+      <p class="lead">Exact endpoints, ports, firmware prerequisites, and network tips for read-only local solar monitoring on iPhone and iPad with <a href="/wattpane/">Wattpane</a> — no cloud servers or Home Assistant required.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://apps.apple.com/app/id6847901815">Get Wattpane on App Store &nearr;</a>
+        <a class="btn" href="/wattpane/">Back to Wattpane Overview</a>
+      </div>
+    </header>
+
+    <h2>1. Fronius Inverters (Symo, Primo, GEN24 Plus)</h2>
+    <ul>
+      <li><strong>Protocol:</strong> Local Fronius Solar API v1 (<code>GET /solar_api/v1/GetPowerFlowRealtimeData.fcgi</code>)</li>
+      <li><strong>Setup on inverter:</strong> In the Fronius local web UI, go to <em>Communication &rarr; Solar API</em> and toggle <strong>Activate communication via Solar API</strong> to On.</li>
+      <li><strong>GEN24 Firmware &ge; 1.35.4 HTTPS:</strong> Newer GEN24 firmware redirects local HTTP calls to a self-signed HTTPS endpoint. Wattpane prompts once to pin that specific LAN certificate locally rather than disabling SSL verification.</li>
+      <li><strong>Data read:</strong> PV generation (<code>P_PV</code>), grid import/export (<code>P_Grid</code>), battery charge/discharge (<code>P_Akku</code>), house load (<code>P_Load</code>), and battery SOC.</li>
+    </ul>
+
+    <h2>2. KOSTAL Inverters (Plenticore Plus / G2 / G3, PIKO)</h2>
+    <ul>
+      <li><strong>Protocol:</strong> Local Modbus TCP, default port <code>1502</code> (read-only holding registers).</li>
+      <li><strong>Setup on inverter:</strong> In the KOSTAL web UI, open <em>Settings &rarr; Modbus / SunSpec (TCP)</em> and enable <strong>Activate Modbus</strong>. Confirm the port (default <code>1502</code>) and Unit ID (commonly <code>71</code>).</li>
+      <li><strong>Why port 1502?</strong> KOSTAL uses non-privileged TCP port 1502 instead of 502. Wattpane connects directly over local TCP with zero cloud polling delay.</li>
+    </ul>
+
+    <h2>3. go-e Charger Wallboxes (V2, V3, V4, Gemini)</h2>
+    <ul>
+      <li><strong>Protocol:</strong> Local HTTP API v2 (<code>GET /api/status?filter=car,nrg,alw,amp,wh,eto,fup,fwv,tma</code>) with automatic fallback to legacy API v1 (<code>GET /status</code>) for older V2 units.</li>
+      <li><strong>Setup in go-e App:</strong> Under <em>Internet &rarr; Advanced Settings</em>, enable <strong>Allow Local HTTP API v2</strong> (or v1 on hardware V2).</li>
+      <li><strong>Multi-device EV deduplication:</strong> When paired with a Fronius or KOSTAL inverter inside Wattpane Pro, live EV charging watts are deducted from aggregate house load so you see true household consumption alongside EV charging.</li>
+    </ul>
+
+    <h2>4. sonnenBatterie (sonnenBatterie 10 / eco)</h2>
+    <ul>
+      <li><strong>Protocol:</strong> Local REST Read API v2 (<code>GET /api/v2/latestdata</code>, port <code>80</code>) with HTTP header <code>Auth-Token</code>.</li>
+      <li><strong>Setup on sonnenBatterie:</strong> Open the local sonnen dashboard &rarr; <em>Software-Integration</em> &rarr; enable <strong>JSON Read API</strong> and copy your API token into Wattpane.</li>
+      <li><strong>Security &amp; SOC accuracy:</strong> Your token is stored exclusively in the iOS Keychain (never inside app settings, backups, or diagnostic exports). Wattpane prioritizes usable state-of-charge (<code>USOC</code>) so displayed battery percentage matches what you can actually use.</li>
+    </ul>
+
+    <h2>5. Private Network &amp; VPN Checklist</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Same LAN / mDNS:</strong> Allow iOS Local Network permission when prompted so Wattpane can reach private RFC 1918 subnets (<code>192.168.x.x</code>, <code>10.x.x.x</code>, <code>172.16–31.x.x</code>).</li>
+        <li><strong>Remote viewing safely:</strong> Wattpane blocks public IPs on purpose. To view your home PV away from home, use the official <strong>WireGuard</strong> app connected to your home FRITZ!Box or router VPN.</li>
+        <li><strong>Redacted diagnostics:</strong> If a firmware update changes a JSON field, use Wattpane's built-in diagnostic snapshot export — it automatically strips tokens, serial numbers, MAC addresses, and public IPs before sharing.</li>
+      </ul>
+    </div>
+
+    <h2>Technical FAQ</h2>
+    <div class="faq-item"><h3>Why does Fronius GEN24 redirect to HTTPS with a self-signed certificate?</h3><p>Starting with Fronius GEN24 firmware 1.35.4, local Solar API requests over HTTP may redirect to HTTPS using the inverter's local self-signed certificate. Wattpane supports local trust-on-first-use (TOFU) certificate pinning for private LAN hosts without disabling TLS security globally.</p></div>
+<div class="faq-item"><h3>How do I enable Modbus TCP on a KOSTAL Plenticore inverter?</h3><p>Open your KOSTAL inverter's local web interface, navigate to Settings -> Modbus / SunSpec (TCP), enable Modbus TCP (default port 1502, SunSpec/Kostal mode), save, and enter the inverter's local LAN IP and Unit ID (usually 71) in Wattpane.</p></div>
+<div class="faq-item"><h3>How does Wattpane prevent double-counting EV charging in house load?</h3><p>When you combine a solar inverter (which measures total grid/house consumption including the EV charger) with a go-e Charger wallbox in Wattpane Pro, Wattpane subtracts live wallbox power from total load so Household Load and EV Charging are displayed cleanly as separate branches.</p></div>
+<div class="faq-item"><h3>Can I view my home solar screen remotely when away from home?</h3><p>Wattpane intentionally refuses public Internet addresses for security. If you want remote access, connect back to your home router via your own private VPN (such as the WireGuard iOS app to a FRITZ!Box or UniFi gateway) so traffic stays inside your private LAN subnet.</p></div>
+
+    <hr class="lang-divider" id="de">
+    <div class="eyebrow">DEUTSCH &middot; KURZANLEITUNG LOKALE SCHNITTSTELLEN</div>
+    <h2>Lokale APIs richtig aktivieren (Kurzüberblick)</h2>
+    <ul>
+      <li><strong>Fronius (Symo / Primo / GEN24):</strong> Im lokalen Webinterface unter <em>Kommunikation &rarr; Solar API</em> aktivieren. Ab GEN24 Firmware 1.35.4 unterstützt Wattpane die lokale HTTPS-Weiterleitung mit Zertifikat-Pinning.</li>
+      <li><strong>KOSTAL (Plenticore / PIKO):</strong> Im Webinterface unter <em>Einstellungen &rarr; Modbus / SunSpec (TCP)</em> aktivieren (Standard-Port <code>1502</code>, Unit-ID meist <code>71</code>).</li>
+      <li><strong>go-e Charger (V2 / V3 / V4 / Gemini):</strong> In der go-e App unter <em>Internet &rarr; Erweiterte Einstellungen</em> die <strong>Lokale HTTP API v2</strong> (bei V2: v1) einschalten.</li>
+      <li><strong>sonnenBatterie:</strong> Im lokalen Dashboard unter <em>Software-Integration</em> die <strong>Read API v2</strong> aktivieren und den Auth-Token in Wattpane hinterlegen (wird ausschließlich im iOS-Schlüsselbund gespeichert; USOC hat Vorrang).</li>
+      <li><strong>Unterwegs abrufen:</strong> Per eigenem Heimnetz-VPN (z.&nbsp;B. über die WireGuard-App mit einer FRITZ!Box), da Wattpane öffentliche IP-Adressen aus Sicherheitsgründen ablehnt.</li>
+    </ul>
+    
+    <footer>
+      <div>&copy; 2026 Enci Wang &middot; Independent iOS Developer &middot; <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></div>
+      <div class="flinks">
+        <a href="/">All Apps</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

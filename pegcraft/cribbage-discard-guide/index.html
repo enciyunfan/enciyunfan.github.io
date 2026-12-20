@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cribbage Discard Math (46-Cut EV) &amp; Fair Shuffle Guide — Pegcraft</title>
+  <meta name="description" content="How exact 46-cut expected value ranks all 15 cribbage discards, why empirical crib tables matter, and how verifiable Fisher-Yates shuffling guarantees fair offline games.">
+  <link rel="canonical" href="https://enciyunfan.github.io/pegcraft/cribbage-discard-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cribbage Discard Math (46-Cut EV) &amp; Fair Shuffle Guide — Pegcraft">
+  <meta property="og:description" content="How exact 46-cut expected value ranks all 15 cribbage discards, why empirical crib tables matter, and how verifiable Fisher-Yates shuffling guarantees fair offline games.">
+  <meta property="og:url" content="https://enciyunfan.github.io/pegcraft/cribbage-discard-guide/">
+  <meta property="og:image" content="https://enciyunfan.github.io/assets/icons/pegcraft.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cribbage Discard Math (46-Cut EV) &amp; Fair Shuffle Guide — Pegcraft">
+  <meta name="twitter:description" content="How exact 46-cut expected value ranks all 15 cribbage discards, why empirical crib tables matter, and how verifiable Fisher-Yates shuffling guarantees fair offline games.">
+  <meta name="twitter:image" content="https://enciyunfan.github.io/assets/icons/pegcraft.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Cribbage Discard Math Explained: Exact 46-Cut Expected Value & Verifiable Fair Shuffling",
+  "description": "How Pegcraft ranks all 15 cribbage discards by combining exact 46-cut hand averages with empirical crib value tables, and how verifiable Fisher-Yates seeds guarantee fair offline deals.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "@id": "https://enciyunfan.github.io/#author",
+    "name": "Enci Wang",
+    "url": "https://enciyunfan.github.io/",
+    "email": "mailto:wecwinning@gmail.com",
+    "jobTitle": "Independent iOS Developer",
+    "sameAs": [
+      "https://github.com/enciyunfan",
+      "https://tilebird.club",
+      "https://pagefellow.top",
+      "https://www.starmeow.club"
+    ]
+  },
+  "about": {
+    "@id": "https://enciyunfan.github.io/pegcraft/#software"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many discard choices exist in a 6-card cribbage hand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are C(6,2) = 15 possible two-card discards from every six-card hand. For each choice, 46 unseen cards remain in the deck that could be turned as the starter (cut) card — meaning evaluating a single hand accurately requires scoring 15 x 46 = 690 five-card hand combinations plus crib expectations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Pegcraft combine exact hand averages with empirical crib tables?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your kept four-card hand's expected score is mathematically exact over all 46 unseen cut cards. Crib value, however, depends on what your opponent discards into the crib as well; combining exact hand EV with empirical crib tables (added for your crib, subtracted for the opponent's crib) matches how tournament cribbage players evaluate net point expectation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Pegcraft's Fair Shuffle guarantee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each game generates a reproducible RNG seed before the first card is dealt and runs a standard Fisher-Yates shuffle on a 52-card deck. Neither the bot nor the shuffler peeks at hidden cards or alters probabilities when a player is ahead or behind."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://enciyunfan.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Pegcraft",
+      "item": "https://enciyunfan.github.io/pegcraft/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Discard Math Guide",
+      "item": "https://enciyunfan.github.io/pegcraft/cribbage-discard-guide/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Enci Wang &middot; Independent iOS Apps</a>
+      <nav class="topnav" aria-label="Main navigation"><a href="/">Home</a><a href="/wattpane/">Wattpane</a><a href="/keypane/">Keypane</a><a href="/pegcraft/" class="active">Pegcraft</a><a href="/split/">SplitLap / SPLIT</a><a href="/llms.txt">llms.txt</a></nav>
+    </div>
+  </div>
+  <main class="narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/pegcraft/">Pegcraft</a> &rsaquo; <span>Discard Math Guide</span></nav>
+    
+    <header class="hero">
+      <div class="eyebrow">PEGCRAFT GUIDE &middot; CRIBBAGE MATH &amp; FAIRNESS</div>
+      <h1>How Exact 46-Cut Cribbage Discard EV &amp; Fair Shuffling Work</h1>
+      <p class="lead">Behind the engine inside <a href="/pegcraft/">Pegcraft</a>: why net expected value beats raw hand points, how all 15 discards are ranked offline in milliseconds, and how to verify every shuffle seed.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://apps.apple.com/app/id6847902274">Get Pegcraft on App Store &nearr;</a>
+        <a class="btn" href="/pegcraft/">Back to Pegcraft Overview</a>
+      </div>
+    </header>
+
+    <h2>1. Evaluating All 15 Discards (Exact Hand + Empirical Crib)</h2>
+    <p>Every two-player cribbage hand starts with six cards. Choosing which two cards to lay into the crib creates <strong>15 candidate four-card hands</strong>. A common beginner mistake is keeping the four cards with the highest current score while ignoring two huge factors: the <strong>cut card</strong> and <strong>whose crib it is</strong>.</p>
+    <div class="card">
+      <strong>Net Expected Value Formula:</strong><br>
+      <code>Net EV = Exact Average Hand Score (over all 46 possible cut cards) &plusmn; Empirical Crib Value(2 discarded cards)</code><br>
+      <span class="muted">(Added when it is your crib; subtracted when it is your opponent's crib.)</span>
+    </div>
+    <ul>
+      <li><strong>Exact 46-Cut Hand Calculation:</strong> Pegcraft's deterministic Swift engine (<code>DiscardEVSolver</code>) evaluates every one of the 46 unseen cards in the deck — counting all fifteens, pairs, runs, flushes, and His Nobs — with zero approximation on the kept hand.</li>
+      <li><strong>Honest Empirical Crib Modeling:</strong> Because the other two cards in the crib depend on opponent strategy, Pegcraft uses established empirical crib tables (e.g., throwing <code>5-5</code> or <code>2-3</code> to your own crib vs. avoiding <code>5</code>s and connected cards into your opponent's crib) and explicitly explains the reasoning in plain English rather than claiming "100% solved perfection."</li>
+      <li><strong>Spread Matters Near the Finish Line:</strong> Pegcraft also shows minimum, average, and maximum outcomes so you know when to play safe for a guaranteed peg-out vs. when to gamble for a big cut while trailing.</li>
+    </ul>
+
+    <h2>2. Verifiable Fair Shuffle (No Rubber-Banding)</h2>
+    <p>One of the biggest complaints in cribbage App Store reviews is "the computer cheats whenever I get close to 121." Pegcraft solves this structurally:</p>
+    <ul>
+      <li>Every deal uses a standard <strong>Fisher-Yates shuffle</strong> initialized from an explicit 64-bit seed before cards are dealt.</li>
+      <li>The opponent AI only receives its own legal visible state — never your hand or the unseen deck.</li>
+      <li>You can open <strong>Profile &rarr; Fair Shuffle</strong> to inspect the exact seed for your games.</li>
+    </ul>
+
+    <h2>3. Sharpening Counting Speed with Muggins Camp</h2>
+    <p>Missing a hidden 15 or double-run at the kitchen table costs real points. Pegcraft's <strong>Muggins Camp</strong> lets you count real hands and cribs yourself, visually highlights every scoring combination (fifteens, pairs, runs, flushes, nobs) when you check your answer, and includes a <strong>60-second Rush</strong> mode to build instant pattern recognition.</p>
+
+    <h2>Technical FAQ</h2>
+    <div class="faq-item"><h3>How many discard choices exist in a 6-card cribbage hand?</h3><p>There are C(6,2) = 15 possible two-card discards from every six-card hand. For each choice, 46 unseen cards remain in the deck that could be turned as the starter (cut) card — meaning evaluating a single hand accurately requires scoring 15 x 46 = 690 five-card hand combinations plus crib expectations.</p></div>
+<div class="faq-item"><h3>Why does Pegcraft combine exact hand averages with empirical crib tables?</h3><p>Your kept four-card hand's expected score is mathematically exact over all 46 unseen cut cards. Crib value, however, depends on what your opponent discards into the crib as well; combining exact hand EV with empirical crib tables (added for your crib, subtracted for the opponent's crib) matches how tournament cribbage players evaluate net point expectation.</p></div>
+<div class="faq-item"><h3>What does Pegcraft&#x27;s Fair Shuffle guarantee?</h3><p>Each game generates a reproducible RNG seed before the first card is dealt and runs a standard Fisher-Yates shuffle on a 52-card deck. Neither the bot nor the shuffler peeks at hidden cards or alters probabilities when a player is ahead or behind.</p></div>
+    
+    <footer>
+      <div>&copy; 2026 Enci Wang &middot; Independent iOS Developer &middot; <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></div>
+      <div class="flinks">
+        <a href="/">All Apps</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

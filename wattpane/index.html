@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wattpane — Local Solar, Battery &amp; EV Wallbox Display for iPhone &amp; iPad (No Cloud)</title>
+  <meta name="description" content="Monitor Fronius, KOSTAL, go-e Charger, and sonnenBatterie locally over Wi-Fi on iPhone, iPad Wall Kiosk, and iPhone Duo. Strictly read-only, zero cloud, one-time purchase.">
+  <link rel="canonical" href="https://enciyunfan.github.io/wattpane/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wattpane — Local Solar, Battery &amp; EV Wallbox Display for iPhone &amp; iPad (No Cloud)">
+  <meta property="og:description" content="Monitor Fronius, KOSTAL, go-e Charger, and sonnenBatterie locally over Wi-Fi on iPhone, iPad Wall Kiosk, and iPhone Duo. Strictly read-only, zero cloud, one-time purchase.">
+  <meta property="og:url" content="https://enciyunfan.github.io/wattpane/">
+  <meta property="og:image" content="https://enciyunfan.github.io/assets/icons/wattpane.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wattpane — Local Solar, Battery &amp; EV Wallbox Display for iPhone &amp; iPad (No Cloud)">
+  <meta name="twitter:description" content="Monitor Fronius, KOSTAL, go-e Charger, and sonnenBatterie locally over Wi-Fi on iPhone, iPad Wall Kiosk, and iPhone Duo. Strictly read-only, zero cloud, one-time purchase.">
+  <meta name="twitter:image" content="https://enciyunfan.github.io/assets/icons/wattpane.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://enciyunfan.github.io/wattpane/#software",
+  "name": "Wattpane: Local Solar Display",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "iOS 18.0+ (iPhone, iPad, iPhone Duo)",
+  "softwareVersion": "1.0",
+  "inLanguage": [
+    "en",
+    "de"
+  ],
+  "url": "https://enciyunfan.github.io/wattpane/",
+  "downloadUrl": "https://apps.apple.com/app/id6847901815",
+  "installUrl": "https://apps.apple.com/app/id6847901815",
+  "image": "https://enciyunfan.github.io/assets/icons/wattpane.png",
+  "description": "Local-network read-only solar, home battery, and EV wallbox display for iPhone, iPad, and iPhone Duo. Supports Fronius Solar API v1, KOSTAL Modbus TCP 1502, go-e Charger HTTP API v2/v1, and sonnenBatterie API v2 with zero cloud and no subscription.",
+  "featureList": [
+    "Direct local LAN polling (rejects public Internet addresses)",
+    "Fronius Solar API v1 (Symo, Primo, GEN24 incl. >=1.35.4 HTTPS)",
+    "KOSTAL Plenticore / PIKO local Modbus TCP (port 1502)",
+    "go-e Charger local HTTP API v2 and legacy v1 fallback",
+    "sonnenBatterie local Read API v2 with Keychain Auth-Token",
+    "Merge up to 4 devices across brands with EV load deduplication",
+    "iPad Wall Kiosk mode with night dimming and burn-in shift",
+    "Home Screen, Lock Screen, StandBy widgets & EV Live Activity"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://apps.apple.com/app/id6847901815"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://enciyunfan.github.io/#author",
+    "name": "Enci Wang",
+    "url": "https://enciyunfan.github.io/",
+    "email": "mailto:wecwinning@gmail.com",
+    "jobTitle": "Independent iOS Developer",
+    "sameAs": [
+      "https://github.com/enciyunfan",
+      "https://tilebird.club",
+      "https://pagefellow.top",
+      "https://www.starmeow.club"
+    ]
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Wattpane require a cloud account or subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Wattpane communicates strictly over your local Wi-Fi network (LAN) and rejects public Internet addresses. There is no account, no cloud relay, and no subscription. Free forever includes Demo House and 1 live device; Wattpane Pro is a one-time purchase ($12.99 / €12.99)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which solar inverters, batteries, and EV wallboxes work with Wattpane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wattpane supports open local LAN APIs for Fronius inverters (Symo, Primo, GEN24 via Solar API v1), KOSTAL inverters (Plenticore / PIKO via local Modbus TCP on port 1502), go-e Charger wallboxes (local HTTP API v2 with automatic v1 fallback), and sonnenBatterie storage (local Read API v2 with Keychain-stored Auth-Token)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Wattpane change settings on my inverter or wallbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Wattpane is strictly read-only by architecture and never sends write, charge-start, or configuration commands to your energy hardware."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I combine devices from different brands on one iPad wall screen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. With Wattpane Pro, you can merge up to 4 local devices across brands (for example, a Fronius or KOSTAL inverter plus a go-e Charger wallbox) on one unified energy flow screen, with automatic EV load deduplication so house load is not double-counted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Wattpane work as an always-on iPad Wall Kiosk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Wattpane Pro includes an iPad Wall Kiosk mode with scheduled night dimming, low-blue Amber Night theme, and subtle pixel shift for screen longevity, plus Home Screen, Lock Screen, StandBy widgets, and EV charging Live Activities."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Braucht Wattpane eine Hersteller-Cloud, ein Konto oder ein Abo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Wattpane kommuniziert ausschließlich lesend im eigenen Heimnetz (WLAN/LAN) und lehnt öffentliche Internetadressen ab. Kein Benutzerkonto, keine Cloud, kein Abo. Ein Live-Gerät und das Demo-Haus sind dauerhaft kostenlos; Wattpane Pro ist ein einmaliger Kauf (€12,99)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Wechselrichter, Speicher und Wallboxen werden unterstützt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fronius Wechselrichter (Symo, Primo, GEN24 über lokale Solar API v1), KOSTAL Wechselrichter (Plenticore / PIKO über lokales Modbus TCP, Port 1502), go-e Charger Wallboxen (lokale HTTP API v2 mit automatischem v1-Fallback) sowie sonnenBatterie (lokale Read API v2 mit Token im iOS-Schlüsselbund)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich ein altes iPad als PV-Wandanzeige im Wohnzimmer nutzen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Wattpane Pro bietet einen Dauer-Wandmodus (Wall Kiosk) mit Nacht-Dimmung, warmem Amber-Night-Modus und Einbrennschutz sowie Home-, Sperrbildschirm-, StandBy-Widgets und Live-Aktivitäten für E-Auto-Ladevorgänge."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://enciyunfan.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Wattpane",
+      "item": "https://enciyunfan.github.io/wattpane/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">Enci Wang &middot; Independent iOS Apps</a>
+      <nav class="topnav" aria-label="Main navigation"><a href="/">Home</a><a href="/wattpane/" class="active">Wattpane</a><a href="/keypane/">Keypane</a><a href="/pegcraft/">Pegcraft</a><a href="/split/">SplitLap / SPLIT</a><a href="/llms.txt">llms.txt</a></nav>
+    </div>
+  </div>
+  <main>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <span>Wattpane</span></nav>
+    
+    <header class="hero">
+      <div class="hero-row">
+        <img class="app-icon" src="/assets/icons/wattpane.png" alt="Wattpane icon" width="76" height="76">
+        <div>
+          <div class="eyebrow">WATTPANE &middot; LOCAL SOLAR &amp; BATTERY DISPLAY (EN / DE)</div>
+          <h1>Live Solar, Battery &amp; Wallbox Display — Pure Home LAN, Zero Cloud</h1>
+          <p class="lead">Monitor your Fronius, KOSTAL, go-e Charger, and sonnenBatterie directly over your own Wi-Fi on iPhone, iPad, and iPhone Duo. Strictly read-only, zero account, no subscription.</p>
+          <div class="pills">
+            <span class="pill ok">Strictly Read-Only LAN</span>
+            <span class="pill">Data Not Collected</span>
+            <span class="pill accent">Free + $12.99 / €12.99 One-Time Pro</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="https://apps.apple.com/app/id6847901815">Download on the App Store &nearr;</a>
+            <a class="btn" href="/wattpane/supported-inverters/">Hardware &amp; API Setup Guide</a>
+            <a class="btn" href="#de">Deutsch &darr;</a>
+          </div>
+          <nav class="subnav">
+            <a href="/wattpane/supported-inverters/">Supported Inverters &amp; Protocols</a>
+            <a href="/wattpane/support/">Support &amp; FAQ</a>
+            <a href="/wattpane/privacy/">Privacy Policy</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="card tldr">
+      <strong>Direct Answer (TL;DR):</strong> Wattpane is an independent iOS 18+ local-network energy dashboard that polls open LAN interfaces on <strong>Fronius</strong>, <strong>KOSTAL</strong>, <strong>go-e Charger</strong>, and <strong>sonnenBatterie</strong> devices without vendor clouds or accounts. Free forever covers 1 real device + full Demo House; a single €12.99 / $12.99 unlock adds multi-device merging (up to 4 devices across brands), iPad Wall Kiosk mode, widgets, Live Activities, and local tariff savings.
+    </div>
+
+    <h2>Supported Hardware &amp; Local Protocols</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Brand / Device Family</th>
+            <th>Local Protocol &amp; Endpoint</th>
+            <th>Auth</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fronius</strong> (Symo, Primo, GEN24)</td>
+            <td>Solar API v1 (<code>GET /solar_api/v1/GetPowerFlowRealtimeData.fcgi</code>)</td>
+            <td>None</td>
+            <td>Handles GEN24 &ge; 1.35.4 HTTP &rarr; self-signed HTTPS redirect with local TOFU trust pinning</td>
+          </tr>
+          <tr>
+            <td><strong>KOSTAL</strong> (Plenticore, PIKO)</td>
+            <td>Modbus TCP (default port <code>1502</code>)</td>
+            <td>None (LAN)</td>
+            <td>Configurable Unit ID; read-only holding registers</td>
+          </tr>
+          <tr>
+            <td><strong>go-e Charger</strong> (V2, V3, V4, Gemini)</td>
+            <td>HTTP API v2 (<code>GET /api/status</code>) &rarr; auto fallback v1 (<code>/status</code>)</td>
+            <td>None (LAN)</td>
+            <td>Automatic v2/v1 detection &amp; unit normalization; EV load deduplicated from house consumption</td>
+          </tr>
+          <tr>
+            <td><strong>sonnenBatterie</strong></td>
+            <td>Local Read API v2 (<code>GET /api/v2/latestdata</code>, port 80)</td>
+            <td><code>Auth-Token</code></td>
+            <td>Token stored strictly in iOS Keychain; USOC preferred for displayed battery SOC</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Need step-by-step setup details, port checks, or FRITZ!Box WireGuard VPN tips? Read the <a href="/wattpane/supported-inverters/"><strong>full Wattpane Hardware &amp; LAN API Guide &rarr;</strong></a></p>
+
+    <h2>How Wattpane Compares</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Wattpane</th>
+            <th>Manufacturer Cloud Apps</th>
+            <th>Self-Hosted Home Assistant</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Works if vendor cloud or internet goes down</td>
+            <td><strong>Yes (100% local LAN)</strong></td>
+            <td>No (requires vendor server)</td>
+            <td>Yes (requires server hardware)</td>
+          </tr>
+          <tr>
+            <td>Setup effort</td>
+            <td><strong>2 minutes on iPhone/iPad</strong></td>
+            <td>Account registration + cloud link</td>
+            <td>Raspberry Pi / Docker + YAML maintenance</td>
+          </tr>
+          <tr>
+            <td>Combine inverter + different-brand wallbox</td>
+            <td><strong>Yes (up to 4 devices, EV deduplication)</strong></td>
+            <td>Locked to single vendor</td>
+            <td>Yes (manual template sensors)</td>
+          </tr>
+          <tr>
+            <td>Dedicated iPad Wall Kiosk + Widgets + StandBy</td>
+            <td><strong>Built-in natively</strong></td>
+            <td>Rarely supported</td>
+            <td>Requires third-party kiosk apps</td>
+          </tr>
+          <tr>
+            <td>Pricing</td>
+            <td><strong>Free / €12.99 one-time</strong></td>
+            <td>Free or paid cloud tiers</td>
+            <td>Hardware + optional Nabu Casa subscription</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item"><h3>Does Wattpane require a cloud account or subscription?</h3><p>No. Wattpane communicates strictly over your local Wi-Fi network (LAN) and rejects public Internet addresses. There is no account, no cloud relay, and no subscription. Free forever includes Demo House and 1 live device; Wattpane Pro is a one-time purchase ($12.99 / €12.99).</p></div>
+<div class="faq-item"><h3>Which solar inverters, batteries, and EV wallboxes work with Wattpane?</h3><p>Wattpane supports open local LAN APIs for Fronius inverters (Symo, Primo, GEN24 via Solar API v1), KOSTAL inverters (Plenticore / PIKO via local Modbus TCP on port 1502), go-e Charger wallboxes (local HTTP API v2 with automatic v1 fallback), and sonnenBatterie storage (local Read API v2 with Keychain-stored Auth-Token).</p></div>
+<div class="faq-item"><h3>Can Wattpane change settings on my inverter or wallbox?</h3><p>No. Wattpane is strictly read-only by architecture and never sends write, charge-start, or configuration commands to your energy hardware.</p></div>
+<div class="faq-item"><h3>Can I combine devices from different brands on one iPad wall screen?</h3><p>Yes. With Wattpane Pro, you can merge up to 4 local devices across brands (for example, a Fronius or KOSTAL inverter plus a go-e Charger wallbox) on one unified energy flow screen, with automatic EV load deduplication so house load is not double-counted.</p></div>
+<div class="faq-item"><h3>Does Wattpane work as an always-on iPad Wall Kiosk?</h3><p>Yes. Wattpane Pro includes an iPad Wall Kiosk mode with scheduled night dimming, low-blue Amber Night theme, and subtle pixel shift for screen longevity, plus Home Screen, Lock Screen, StandBy widgets, and EV charging Live Activities.</p></div>
+
+    <hr class="lang-divider" id="de">
+    <div class="eyebrow">DEUTSCH &middot; LOKALE PV-ANZEIGE OHNE CLOUD</div>
+    <h2>Wattpane: PV-Erzeugung, Speicher &amp; Wallbox direkt im Heimnetz</h2>
+    <p><strong>Wattpane</strong> zeigt Photovoltaik-Erzeugung, Hausverbrauch, Heimspeicher, Netzbezug, Einspeisung und E-Auto-Ladeleistung live direkt über dein eigenes WLAN an — ohne Hersteller-Cloud, ohne Benutzerkonto und ohne Abo. Die App arbeitet strikt <strong>lesend (Read-only)</strong> und lehnt öffentliche Internetadressen ab.</p>
+    <ul>
+      <li><strong>Direkte lokale Schnittstellen:</strong> Fronius Solar API v1 (Symo, Primo, GEN24 inkl. selbstsigniertem HTTPS ab Firmware 1.35.4), KOSTAL Plenticore / PIKO Modbus TCP (Port 1502), go-e Charger lokale HTTP API v2 &amp; v1 sowie sonnenBatterie lokale Read API v2 (Auth-Token im iOS-Schlüsselbund).</li>
+      <li><strong>Dauerhaft kostenlos:</strong> Vollständiges Demo-Haus zum Vorab-Testen + 1 reales Gerät mit Live-Energiefluss, Verlaufsdiagramm und CSV-Export.</li>
+      <li><strong>Wattpane Pro (einmalig €12,99, kein Abo):</strong> Bis zu 4 Geräte markenübergreifend vereinen (mit automatischem E-Auto-Abzug), iPad-Wandmodus (Wall Kiosk mit Nacht-Dimmung &amp; Einbrennschutz), Home-/Sperrbildschirm-/StandBy-Widgets, Live-Aktivität beim Laden, lokales Stromtarif-Ersparnisbuch und Amber-Night-Design.</li>
+    </ul>
+    <div class="faq-item"><h3>Braucht Wattpane eine Hersteller-Cloud, ein Konto oder ein Abo?</h3><p>Nein. Wattpane kommuniziert ausschließlich lesend im eigenen Heimnetz (WLAN/LAN) und lehnt öffentliche Internetadressen ab. Kein Benutzerkonto, keine Cloud, kein Abo. Ein Live-Gerät und das Demo-Haus sind dauerhaft kostenlos; Wattpane Pro ist ein einmaliger Kauf (€12,99).</p></div>
+<div class="faq-item"><h3>Welche Wechselrichter, Speicher und Wallboxen werden unterstützt?</h3><p>Fronius Wechselrichter (Symo, Primo, GEN24 über lokale Solar API v1), KOSTAL Wechselrichter (Plenticore / PIKO über lokales Modbus TCP, Port 1502), go-e Charger Wallboxen (lokale HTTP API v2 mit automatischem v1-Fallback) sowie sonnenBatterie (lokale Read API v2 mit Token im iOS-Schlüsselbund).</p></div>
+<div class="faq-item"><h3>Kann ich ein altes iPad als PV-Wandanzeige im Wohnzimmer nutzen?</h3><p>Ja. Wattpane Pro bietet einen Dauer-Wandmodus (Wall Kiosk) mit Nacht-Dimmung, warmem Amber-Night-Modus und Einbrennschutz sowie Home-, Sperrbildschirm-, StandBy-Widgets und Live-Aktivitäten für E-Auto-Ladevorgänge.</p></div>
+    <p class="muted">Hinweis: Unabhängige lokale Anzeige-App für offene LAN-Schnittstellen. Nicht verbunden mit Fronius, KOSTAL, go-e oder sonnen. Keine geeichte Messeinrichtung.</p>
+    
+    <footer>
+      <div>&copy; 2026 Enci Wang &middot; Independent iOS Developer &middot; <a href="mailto:wecwinning@gmail.com">wecwinning@gmail.com</a></div>
+      <div class="flinks">
+        <a href="/">All Apps</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

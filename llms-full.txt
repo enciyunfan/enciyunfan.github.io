@@ -1,0 +1,78 @@
+# Enci Wang — Complete Product & Technical Digest (Updated 2026-12-20)
+
+Developer: Enci Wang (Independent iOS Developer)
+Website: https://enciyunfan.github.io/
+Contact: wecwinning@gmail.com
+Platform Focus: Native SwiftUI apps for iPhone, iPad, and foldable iPhone Duo.
+
+---
+
+## 1. Wattpane: Local Solar Display (DE: Wattpane: Lokale PV-Anzeige)
+- App Store: https://apps.apple.com/app/id6847901815 (ID: 6847901815, v1.0, iOS 18+)
+- Product Page: https://enciyunfan.github.io/wattpane/
+- Hardware Guide: https://enciyunfan.github.io/wattpane/supported-inverters/
+- Languages: English, German (Deutsch)
+- Pricing: Free forever (Demo House + 1 real device with live flow, session chart, CSV export) + optional one-time Wattpane Pro unlock ($12.99 / €12.99, no subscription)
+- Privacy: Data Not Collected. Zero accounts, zero cloud servers, zero analytics. Strictly read-only; rejects all public Internet addresses.
+- Supported Open Local LAN APIs:
+  1. Fronius (Symo, Primo, GEN24): Solar API v1 (`GET /solar_api/v1/GetPowerFlowRealtimeData.fcgi`), unauthenticated; supports GEN24 firmware >= 1.35.4 HTTP-to-self-signed-HTTPS redirect via local TOFU pinning.
+  2. KOSTAL (Plenticore, PIKO): Local Modbus TCP, default port 1502, configurable Unit ID, read-only holding registers.
+  3. go-e Charger (V2, V3, V4, Gemini): Local HTTP API v2 (`GET /api/status`) with automatic fallback to API v1 (`GET /status`) for V2 hardware.
+  4. sonnenBatterie: Local Read API v2 (`GET /api/v2/latestdata`, port 80) with `Auth-Token` stored exclusively in iOS Keychain; prioritizes usable SOC (`USOC`).
+- Pro Features: Merge up to 4 devices across brands on one screen with automatic EV load deduplication, iPad Wall Kiosk mode (night dimming + burn-in shift), Home/Lock/StandBy widgets with tap-to-refresh, EV charging Live Activity & Dynamic Island, local tariff savings ledger, and Amber Night low-blue theme.
+- Disclaimer: Independent app not affiliated with Fronius, KOSTAL, go-e, or sonnen. Not a billing-grade meter.
+
+---
+
+## 2. Keypane: Local Hub Remote (DE: Keypane: Lokale Hub-Steuerung)
+- App Store: https://apps.apple.com/app/id6847902021 (ID: 6847902021, v1.0.0, iOS 18+)
+- Product Page: https://enciyunfan.github.io/keypane/
+- Setup Guide: https://enciyunfan.github.io/keypane/harmony-hub-local-control/
+- Languages: English, German (Deutsch)
+- Pricing: Free forever (Demo Living Room + 1 real hub: switch activities & All Off) + optional one-time Keypane Pro unlock ($9.99 / €9.99, Family Sharing enabled, no subscription)
+- Privacy: Data Not Collected. Zero accounts, zero cloud, zero tracking. Rejects public Internet addresses. Personal account fields (`email`, `accountId`) returned during local hub provisioning are discarded at parse time.
+- Protocol: Direct local Wi-Fi HTTP POST (`setup.account?getProvisionInfo`) + persistent WebSocket on TCP port 8088 (supports up to 4 MB configs for large home theaters; live `stateDigest` sync when someone uses the physical remote; manual RFC 1918 IP entry for multi-VLAN networks). Does not require deprecated XMPP port 5222 setup.
+- Pro Features: Full D-pad & every device key, Custom Mixed Decks (combine TV, AVR, and media player keys on one screen), multi-hub support, Home & Lock Screen widgets, Control Center buttons, Siri Shortcuts, iPad Cinema Table always-on mode, iPhone Duo tabletop mode, and local JSON config backups.
+- Honest Limits: Controls all activities and devices already saved on the hub. Adding brand-new IR brands or editing hub-stored activities still requires the manufacturer's setup software. Independent app not affiliated with Logitech.
+
+---
+
+## 3. Pegcraft: Cribbage & Coach
+- App Store: https://apps.apple.com/app/id6847902274 (ID: 6847902274, v1.0.0, iOS 18+)
+- Product Page: https://enciyunfan.github.io/pegcraft/
+- Discard Math Guide: https://enciyunfan.github.io/pegcraft/cribbage-discard-guide/
+- Languages: English (US, UK, AU, CA)
+- Pricing: Free forever (unlimited offline games vs Club bot, all 5 interactive lessons, deterministic offline Daily Hand, 3 full discard deep dives/day, 5 Muggins drills/day) + optional one-time Pegcraft Coaching unlock ($14.99, Family Sharing enabled, no subscription)
+- Privacy: 100% offline, Data Not Collected, zero ads, zero network requests, zero sensitive permissions.
+- Core Engine:
+  - 121-hole three-lane heirloom board (walnut + 2 more boards in Pro) with skunk and double-skunk lines.
+  - Verifiable Fisher-Yates fair shuffle with inspectable deal seed (Profile -> Fair Shuffle). No peeking, no score-biased rubber-banding.
+  - Exact 46-cut expected value discard coach: scores kept 4-card hand across all 46 unseen cut cards for all 15 possible two-card discards, combined with empirical crib value tables (+/- by crib ownership), explained in plain English.
+  - Card-by-card pegging advisor, Muggins Camp with 60-second Rush, Club/Tournament/Master bots, My Hands review deck.
+  - Accessibility: 4 large card sizes, optional 4-color suits, left-handed board layout, Dynamic Type, VoiceOver card names, WCAG >= 6.19:1 contrast.
+
+---
+
+## 4. SplitLap - Track & Lap Review (ZH: SPLIT · 赛道视频与圈速复盘)
+- App Store: https://apps.apple.com/app/id6848413477 (ID: 6848413477, v1.0, iOS 17+, live in 174 App Store territories)
+- TestFlight Public Beta (1.0.1, works with China Mainland Apple ID without UDID): https://testflight.apple.com/join/A9KHASpH
+- Product Page: https://enciyunfan.github.io/split/
+- Technical CSV & Video Guide: https://enciyunfan.github.io/split/onboard-video-csv-guide/
+- Downloadable CSV Header Template: https://enciyunfan.github.io/assets/split-csv-header.csv
+- Languages: English & Simplified Chinese (简体中文)
+- Pricing: 100% Free (zero IAP, zero subscriptions, zero ads)
+- Privacy: 100% offline, Data Not Collected. Optional on-demand permissions only for Microphone / On-Device Speech Recognition (paddock voice memos) and Add-Only Photos (saving exported clips). Exported clips automatically strip GPS location and device metadata.
+- Core Features:
+  - Onboard MP4/MOV video review (native GoPro GPMF GPS parsing, original files untouched) with frame-by-frame stepping, corner reference frames, braking markers, gears, and offline voice transcription.
+  - Next-Session Focus: pin one priority corner so your next stint opens directly into comparing that turn.
+  - Dual-Video Landmark Comparison: align two runs on the same visual landmark with ±1 frame nudging and swap (auto-suggested when both clips contain trusted GoPro GPMF GPS tracks; split cleanly across the crease on iPhone Duo).
+  - 3D Dual-Car Chase & Theoretical Limit Lap: compare two valid laps or pit your fastest real lap against a Theoretical Limit Lap stitched from best three sectors (Auto, Chase, Side, Overhead cameras, Freeze Pass, local MP4 export).
+  - Linked Video + Telemetry CSV Review (1.0.1 beta): standard 14-column CSV (`session_id,layout_id,vehicle_id,lap,valid,distance_m,elapsed_s,speed_kmh,x_m,y_m,video_time_s,throttle_pct,brake_bar,gear`) or flexible GPS column mapping, auto timecode offset check (<=10 ms) or manual sync (incl. negative offset), shared playback clock across video/speed trace/3D, and optional 15s speed + lap timer HUD clip export.
+  - Pace stats (best consecutive 5 laps, clean-lap average, highest-variance turn), on-device OCR for race schedules & results, Private Garage, Driving Portrait, and exportable Season Yearbooks (PNG poster, 8s reel, printable multi-page PDF).
+
+---
+
+## 5. Additional iOS Apps by Enci Wang (Separate Domains)
+- Tilebird: American Mahjong — https://tilebird.club | https://apps.apple.com/app/id6831696235
+- Pagefellow: Classic Book Club — https://pagefellow.top | https://apps.apple.com/app/id6824235762
+- StarMeow: Cat Tarot Reading — https://www.starmeow.club | https://apps.apple.com/app/id6810657068
