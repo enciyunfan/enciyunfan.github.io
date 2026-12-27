@@ -1,31 +1,49 @@
-# Enci Wang — Independent Local-First iOS Apps
+# Enci Works
 
-> Official product hub, hardware protocol documentation, and privacy policies for independent iOS developer Enci Wang. Specializes in offline-first, local-network, zero-tracking native iOS/iPadOS/iPhone Duo utilities and deterministic rule-engine games with honest one-time or free pricing.
+> Enci Works is where Enci Wang, an independent developer, publishes apps for home energy, track days, card games and crafts. None of them asks for an account, shows ads or tracks you. Paid upgrades are bought once.
 
-Contact: wecwinning@gmail.com
-Developer Hub: https://enciyunfan.github.io/
-Full Markdown Reference: https://enciyunfan.github.io/llms-full.txt
+- Developer: Enci Wang (App Store seller name: 恩赐 王)
+- Contact: wecwinning@gmail.com
+- Facts checked on 2026-12-27. Prices differ by country, and the App Store price applies.
 
-## Local-First Flagship Apps
+Full text of the product pages and guides: https://enciworks.top/llms-full.txt
 
-- [Wattpane: Local Solar Display](https://enciyunfan.github.io/wattpane/): Read-only local LAN solar, home battery, and EV wallbox display for iPhone, iPad Wall Kiosk, and iPhone Duo (EN/DE). Supports Fronius Solar API v1, KOSTAL Modbus TCP 1502, go-e Charger API v2/v1, and sonnenBatterie API v2. Free + $12.99 / €12.99 one-time Pro. App Store: https://apps.apple.com/app/id6847901815
-- [Wattpane Supported Inverters & LAN API Guide](https://enciyunfan.github.io/wattpane/supported-inverters/): Technical setup instructions for Fronius (incl. GEN24 >=1.35.4 self-signed HTTPS), KOSTAL Plenticore port 1502, go-e Charger v2/v1, sonnenBatterie Keychain Auth-Token, and EV load deduplication.
-- [Keypane: Local Hub Remote](https://enciyunfan.github.io/keypane/): Direct local Wi-Fi remote for Logitech Harmony Hub on TCP port 8088 (HTTP + WebSocket, no cloud, works offline). Custom Decks, Siri Shortcuts, Control Center, widgets, iPad Cinema Table (EN/DE). Free + $9.99 one-time Pro with Family Sharing. App Store: https://apps.apple.com/app/id6847902021
-- [Keypane Harmony Hub Local Control Guide](https://enciyunfan.github.io/keypane/harmony-hub-local-control/): Technical port-8088 provisioning and WebSocket guide, live physical remote state sync, VLAN manual IP setup, and honest scope limits.
-- [Pegcraft: Cribbage & Coach](https://enciyunfan.github.io/pegcraft/): 100% offline heirloom 121-hole cribbage board with verifiable Fisher-Yates fair shuffling, exact 46-cut expected-value discard coaching, Daily Hand, and Muggins Camp (EN). Zero ads. Free + $14.99 one-time Coaching with Family Sharing. App Store: https://apps.apple.com/app/id6847902274
-- [Pegcraft Cribbage Discard Math Guide](https://enciyunfan.github.io/pegcraft/cribbage-discard-guide/): How exact 46-cut hand EV combines with empirical crib tables across all 15 discards, plus inspectable fair shuffle seeds.
-- [SplitLap / SPLIT — Offline Motorsport Video & Lap Review](https://enciyunfan.github.io/split/): 100% free, 100% offline track-day review app (EN / Simplified Chinese). MP4/MOV & GoPro GPMF onboard review, corner notes with offline voice transcription, dual-video landmark sync, 3D chase vs Theoretical Limit Lap, on-device OCR, and Season Yearbooks. App Store: https://apps.apple.com/app/id6848413477 | TestFlight (1.0.1 beta): https://testflight.apple.com/join/A9KHASpH
-- [SplitLap / SPLIT Video & 14-Column Telemetry CSV Guide](https://enciyunfan.github.io/split/onboard-video-csv-guide/): Between-sessions debrief workflow, GoPro GPMF alignment, and downloadable 14-column telemetry CSV header template.
+## Apps
 
-## Other Apps by Enci Wang (Dedicated Domains)
+- [Wattpane](https://enciworks.top/wattpane/): Live solar, home battery, grid and EV charger display that reads your devices over your own Wi-Fi. Free to use. Pro is $12.99 once. App Store: https://apps.apple.com/app/id6847901815
+- [Keypane](https://enciworks.top/keypane/): A local Wi-Fi remote for Harmony Hub that keeps working when the internet or the cloud is down. Free to use. Pro is $9.99 once. App Store: https://apps.apple.com/app/id6847902021
+- [Pegcraft](https://enciworks.top/pegcraft/): Offline cribbage with a coach that shows why one discard beats another. Free to play. Pegcraft Coaching is $14.99 once. App Store: https://apps.apple.com/app/id6847902274
+- [SplitLap (SPLIT)](https://enciworks.top/split/): Offline track-day review: onboard video, corner notes and lap times side by side. Free, with no in-app purchases. App Store: https://apps.apple.com/app/id6848413477
+- [Amizu](https://enciworks.top/amizu/): Draw crochet charts, find skipped or double-worked stitches, and export a clean PDF. Free with one chart of your own. The full version is ¥2,400 once in Japan. App Store: https://apps.apple.com/app/id6850709764
+- [Evenhead](https://enciworks.top/evenhead/): Tap beside each lug and see which ones sound higher or lower than the rest. Free for one drum. The full version is $14.99 once. App Store: https://apps.apple.com/app/id6850709970
+- [Jass Coach](https://enciworks.top/jasscoach/en/): Play Swiss Schieber alone and offline, and look up what every trick revealed. Free to play. The full version is CHF 14.90 once. App Store: https://apps.apple.com/app/id6850710222
 
-- [Tilebird: American Mahjong](https://tilebird.club): Interactive American Mah Jongg lessons, Charleston & Call-or-Pass drills, 2026 Standard Card, and solo/friend tables. App Store: https://apps.apple.com/app/id6831696235
-- [Pagefellow: Classic Book Club](https://pagefellow.top): Spoiler-free classic book reader with chapter-by-chapter Book Maps, recaps, character conversations, quizzes, and DRM-free EPUB/PDF import. App Store: https://apps.apple.com/app/id6824235762
-- [StarMeow: Cat Tarot Reading](https://www.starmeow.club): Reflective cat tarot companion, daily card check-ins, journal, and birth chart explanations. App Store: https://apps.apple.com/app/id6810657068
+## Coming to the App Store
 
-## Support & Privacy Policies
+- [HoopProof](https://enciworks.top/hoopproof/): Check that an embroidery design fits your hoop, then see when the next thread change is due. Free for hoop checks, recipe cards and your first 3 timed runs. Unlimited timing is a one-time purchase. Not released yet, coming to the App Store.
+- [PaperHex](https://enciworks.top/paperhex/): Plan an EPP hexagon quilt, count the papers and fabric, and keep track of every flower you sew. Free for quilts of up to 120 hexies. The full version is a one-time purchase. Not released yet, coming to the App Store.
+- [Kimariji Keiko (決まり字稽古)](https://enciworks.top/kimariji/en/): Solo practice for competitive karuta with the hundred poems, in Japanese. Free for daily practice. The full version is a one-time purchase. Not released yet, coming to the App Store.
+- [Scopa Chiara](https://enciworks.top/scopachiara/en/): Two-player Scopa against the computer, offline. Swap seats and replay the same cards. Free to play, with no limit on matches. The full version is a one-time purchase. Not released yet, coming to the App Store.
+- [Belote Claire](https://enciworks.top/beloteclaire/en/): Practice the first call in French Belote: take or pass, compared over a hundred deals. Free to play, with one analysis a day. The full version is a one-time purchase. Not released yet, coming to the App Store.
 
-- [Wattpane Support (EN/DE)](https://enciyunfan.github.io/wattpane/support/) & [Privacy](https://enciyunfan.github.io/wattpane/privacy/)
-- [Keypane Support (EN/DE)](https://enciyunfan.github.io/keypane/support/) & [Privacy](https://enciyunfan.github.io/keypane/privacy/)
-- [Pegcraft Support](https://enciyunfan.github.io/pegcraft/support/) & [Privacy](https://enciyunfan.github.io/pegcraft/privacy/)
-- [SplitLap / SPLIT Support (ZH/EN)](https://enciyunfan.github.io/split/support/) & [Privacy](https://enciyunfan.github.io/split/privacy/)
+## Guides
+
+- [How to read Fronius, KOSTAL, go-e and sonnen over your own network](https://enciworks.top/wattpane/supported-inverters/): How to switch on and read the local interfaces of Fronius, KOSTAL Plenticore, go-e Charger and sonnenBatterie: paths, ports, tokens and limits.
+- [How to control a Harmony Hub locally, without the cloud](https://enciworks.top/keypane/harmony-hub-local-control/): What a Logitech Harmony Hub can still do inside your home network, how port 8088 works, what to set in the router, and what still needs Logitech.
+- [How to work out the best cribbage discard](https://enciworks.top/pegcraft/cribbage-discard-guide/): How to compare all 15 cribbage discards: score four cards over 46 cuts, then add or subtract the crib. One hand worked through with every number.
+- [How to compare onboard clips and prepare a timing CSV](https://enciworks.top/split/onboard-video-csv-guide/): How to compare two onboard clips by landmark, and the 14 CSV columns SplitLap reads: units, limits, video sync and AiM files. Header file included.
+
+## Privacy and support
+
+- Wattpane: [privacy policy](https://enciworks.top/wattpane/privacy/#en), [support](https://enciworks.top/wattpane/support/#en)
+- Keypane: [privacy policy](https://enciworks.top/keypane/privacy/#en), [support](https://enciworks.top/keypane/support/#en)
+- Pegcraft: [privacy policy](https://enciworks.top/pegcraft/privacy/#en), [support](https://enciworks.top/pegcraft/support/#en)
+- SplitLap (SPLIT): [privacy policy](https://enciworks.top/split/privacy/#en), [support](https://enciworks.top/split/support/#en)
+- Amizu: [privacy policy](https://enciworks.top/amizu/privacy/#en), [support](https://enciworks.top/amizu/support/#en)
+- Evenhead: [privacy policy](https://enciworks.top/evenhead/privacy/#en), [support](https://enciworks.top/evenhead/support/#en)
+- Jass Coach: [privacy policy](https://enciworks.top/jasscoach/privacy/#en), [support](https://enciworks.top/jasscoach/support/#en)
+- HoopProof: [privacy policy](https://enciworks.top/hoopproof/privacy/#en), [support](https://enciworks.top/hoopproof/support/#en)
+- PaperHex: [privacy policy](https://enciworks.top/paperhex/privacy/#en), [support](https://enciworks.top/paperhex/support/#en)
+- Kimariji Keiko (決まり字稽古): [privacy policy](https://enciworks.top/kimariji/privacy/#en), [support](https://enciworks.top/kimariji/support/#en)
+- Scopa Chiara: [privacy policy](https://enciworks.top/scopachiara/privacy/#en), [support](https://enciworks.top/scopachiara/support/#en)
+- Belote Claire: [privacy policy](https://enciworks.top/beloteclaire/privacy/#en), [support](https://enciworks.top/beloteclaire/support/#en)

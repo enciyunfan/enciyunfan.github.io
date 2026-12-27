@@ -1,78 +1,1077 @@
-# Enci Wang — Complete Product & Technical Digest (Updated 2026-12-20)
+# Enci Works
 
-Developer: Enci Wang (Independent iOS Developer)
-Website: https://enciyunfan.github.io/
-Contact: wecwinning@gmail.com
-Platform Focus: Native SwiftUI apps for iPhone, iPad, and foldable iPhone Duo.
+> Enci Works is where Enci Wang, an independent developer, publishes apps for home energy, track days, card games and crafts. None of them asks for an account, shows ads or tracks you. Paid upgrades are bought once.
 
----
+- Developer: Enci Wang (App Store seller name: 恩赐 王)
+- Contact: wecwinning@gmail.com
+- Facts checked on 2026-12-27. Prices differ by country, and the App Store price applies.
 
-## 1. Wattpane: Local Solar Display (DE: Wattpane: Lokale PV-Anzeige)
-- App Store: https://apps.apple.com/app/id6847901815 (ID: 6847901815, v1.0, iOS 18+)
-- Product Page: https://enciyunfan.github.io/wattpane/
-- Hardware Guide: https://enciyunfan.github.io/wattpane/supported-inverters/
-- Languages: English, German (Deutsch)
-- Pricing: Free forever (Demo House + 1 real device with live flow, session chart, CSV export) + optional one-time Wattpane Pro unlock ($12.99 / €12.99, no subscription)
-- Privacy: Data Not Collected. Zero accounts, zero cloud servers, zero analytics. Strictly read-only; rejects all public Internet addresses.
-- Supported Open Local LAN APIs:
-  1. Fronius (Symo, Primo, GEN24): Solar API v1 (`GET /solar_api/v1/GetPowerFlowRealtimeData.fcgi`), unauthenticated; supports GEN24 firmware >= 1.35.4 HTTP-to-self-signed-HTTPS redirect via local TOFU pinning.
-  2. KOSTAL (Plenticore, PIKO): Local Modbus TCP, default port 1502, configurable Unit ID, read-only holding registers.
-  3. go-e Charger (V2, V3, V4, Gemini): Local HTTP API v2 (`GET /api/status`) with automatic fallback to API v1 (`GET /status`) for V2 hardware.
-  4. sonnenBatterie: Local Read API v2 (`GET /api/v2/latestdata`, port 80) with `Auth-Token` stored exclusively in iOS Keychain; prioritizes usable SOC (`USOC`).
-- Pro Features: Merge up to 4 devices across brands on one screen with automatic EV load deduplication, iPad Wall Kiosk mode (night dimming + burn-in shift), Home/Lock/StandBy widgets with tap-to-refresh, EV charging Live Activity & Dynamic Island, local tariff savings ledger, and Amber Night low-blue theme.
-- Disclaimer: Independent app not affiliated with Fronius, KOSTAL, go-e, or sonnen. Not a billing-grade meter.
+## Wattpane
 
----
+- Page: https://enciworks.top/wattpane/
+- App Store: https://apps.apple.com/app/id6847901815
+- Name in the App Store: Wattpane: Local Solar Display
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: English, Deutsch, Français, Italiano, Español
+- Privacy policy: https://enciworks.top/wattpane/privacy/#en
+- Support: https://enciworks.top/wattpane/support/#en
 
-## 2. Keypane: Local Hub Remote (DE: Keypane: Lokale Hub-Steuerung)
-- App Store: https://apps.apple.com/app/id6847902021 (ID: 6847902021, v1.0.0, iOS 18+)
-- Product Page: https://enciyunfan.github.io/keypane/
-- Setup Guide: https://enciyunfan.github.io/keypane/harmony-hub-local-control/
-- Languages: English, German (Deutsch)
-- Pricing: Free forever (Demo Living Room + 1 real hub: switch activities & All Off) + optional one-time Keypane Pro unlock ($9.99 / €9.99, Family Sharing enabled, no subscription)
-- Privacy: Data Not Collected. Zero accounts, zero cloud, zero tracking. Rejects public Internet addresses. Personal account fields (`email`, `accountId`) returned during local hub provisioning are discarded at parse time.
-- Protocol: Direct local Wi-Fi HTTP POST (`setup.account?getProvisionInfo`) + persistent WebSocket on TCP port 8088 (supports up to 4 MB configs for large home theaters; live `stateDigest` sync when someone uses the physical remote; manual RFC 1918 IP entry for multi-VLAN networks). Does not require deprecated XMPP port 5222 setup.
-- Pro Features: Full D-pad & every device key, Custom Mixed Decks (combine TV, AVR, and media player keys on one screen), multi-hub support, Home & Lock Screen widgets, Control Center buttons, Siri Shortcuts, iPad Cinema Table always-on mode, iPhone Duo tabletop mode, and local JSON config backups.
-- Honest Limits: Controls all activities and devices already saved on the hub. Adding brand-new IR brands or editing hub-stored activities still requires the manufacturer's setup software. Independent app not affiliated with Logitech.
+Wattpane asks the inverter, home battery or EV charger on your network directly. It needs no account and no manufacturer cloud.
 
----
+### An iPad on the wall that stays on
 
-## 3. Pegcraft: Cribbage & Coach
-- App Store: https://apps.apple.com/app/id6847902274 (ID: 6847902274, v1.0.0, iOS 18+)
-- Product Page: https://enciyunfan.github.io/pegcraft/
-- Discard Math Guide: https://enciyunfan.github.io/pegcraft/cribbage-discard-guide/
-- Languages: English (US, UK, AU, CA)
-- Pricing: Free forever (unlimited offline games vs Club bot, all 5 interactive lessons, deterministic offline Daily Hand, 3 full discard deep dives/day, 5 Muggins drills/day) + optional one-time Pegcraft Coaching unlock ($14.99, Family Sharing enabled, no subscription)
-- Privacy: 100% offline, Data Not Collected, zero ads, zero network requests, zero sensitive permissions.
-- Core Engine:
-  - 121-hole three-lane heirloom board (walnut + 2 more boards in Pro) with skunk and double-skunk lines.
-  - Verifiable Fisher-Yates fair shuffle with inspectable deal seed (Profile -> Fair Shuffle). No peeking, no score-biased rubber-banding.
-  - Exact 46-cut expected value discard coach: scores kept 4-card hand across all 46 unseen cut cards for all 15 possible two-card discards, combined with empirical crib value tables (+/- by crib ownership), explained in plain English.
-  - Card-by-card pegging advisor, Muggins Camp with 60-second Rush, Club/Tournament/Master bots, My Hands review deck.
-  - Accessibility: 4 large card sizes, optional 4-color suits, left-handed board layout, Dynamic Type, VoiceOver card names, WCAG >= 6.19:1 contrast.
+Wall Kiosk keeps the screen awake, dims during the night hours you set and shifts the picture by a few points every five minutes to protect the display. It is part of Pro.
 
----
+### Pick a brand, enter an address
 
-## 4. SplitLap - Track & Lap Review (ZH: SPLIT · 赛道视频与圈速复盘)
-- App Store: https://apps.apple.com/app/id6848413477 (ID: 6848413477, v1.0, iOS 17+, live in 174 App Store territories)
-- TestFlight Public Beta (1.0.1, works with China Mainland Apple ID without UDID): https://testflight.apple.com/join/A9KHASpH
-- Product Page: https://enciyunfan.github.io/split/
-- Technical CSV & Video Guide: https://enciyunfan.github.io/split/onboard-video-csv-guide/
-- Downloadable CSV Header Template: https://enciyunfan.github.io/assets/split-csv-header.csv
-- Languages: English & Simplified Chinese (简体中文)
-- Pricing: 100% Free (zero IAP, zero subscriptions, zero ads)
-- Privacy: 100% offline, Data Not Collected. Optional on-demand permissions only for Microphone / On-Device Speech Recognition (paddock voice memos) and Add-Only Photos (saving exported clips). Exported clips automatically strip GPS location and device metadata.
-- Core Features:
-  - Onboard MP4/MOV video review (native GoPro GPMF GPS parsing, original files untouched) with frame-by-frame stepping, corner reference frames, braking markers, gears, and offline voice transcription.
-  - Next-Session Focus: pin one priority corner so your next stint opens directly into comparing that turn.
-  - Dual-Video Landmark Comparison: align two runs on the same visual landmark with ±1 frame nudging and swap (auto-suggested when both clips contain trusted GoPro GPMF GPS tracks; split cleanly across the crease on iPhone Duo).
-  - 3D Dual-Car Chase & Theoretical Limit Lap: compare two valid laps or pit your fastest real lap against a Theoretical Limit Lap stitched from best three sectors (Auto, Chase, Side, Overhead cameras, Freeze Pass, local MP4 export).
-  - Linked Video + Telemetry CSV Review (1.0.1 beta): standard 14-column CSV (`session_id,layout_id,vehicle_id,lap,valid,distance_m,elapsed_s,speed_kmh,x_m,y_m,video_time_s,throttle_pct,brake_bar,gear`) or flexible GPS column mapping, auto timecode offset check (<=10 ms) or manual sync (incl. negative offset), shared playback clock across video/speed trace/3D, and optional 15s speed + lap timer HUD clip export.
-  - Pace stats (best consecutive 5 laps, clean-lap average, highest-variance turn), on-device OCR for race schedules & results, Private Garage, Driving Portrait, and exportable Season Yearbooks (PNG poster, 8s reel, printable multi-page PDF).
+Choose Fronius, KOSTAL, go-e or sonnen. Wattpane says which setting to switch on in the device and tests the connection before you save it.
 
----
+### See the session as a curve
 
-## 5. Additional iOS Apps by Enci Wang (Separate Domains)
-- Tilebird: American Mahjong — https://tilebird.club | https://apps.apple.com/app/id6831696235
-- Pagefellow: Classic Book Club — https://pagefellow.top | https://apps.apple.com/app/id6824235762
-- StarMeow: Cat Tarot Reading — https://www.starmeow.club | https://apps.apple.com/app/id6810657068
+Solar, consumption, grid, battery and car are drawn while Wattpane is open or in Wall Kiosk. Export the readings as CSV whenever you want them.
+
+### Which devices it reads
+
+Wattpane uses the local interface already built into these devices. You may have to switch it on in the device’s own settings.
+
+| Device | Local interface |
+| --- | --- |
+| Fronius (Symo, Primo, GEN24) | Solar API v1 |
+| KOSTAL (Plenticore) | Modbus TCP, port 1502 |
+| go-e (go-e Charger) | HTTP API v2, falls back to v1 |
+| sonnen (sonnenBatterie) | Read API v2, needs a token from the battery |
+
+Firmware versions differ. One real device is free, so check your own hardware before you buy Pro.
+
+### What is free, what Pro adds
+
+Wattpane Pro costs $12.99, once. There is no subscription. Prices differ by country, and the App Store price applies. Family Sharing is not available for Wattpane Pro.
+
+Free:
+
+- Demo House, including a preview of every Pro feature
+- One real device with live energy flow
+- Live session curve
+- CSV export
+- Diagnostic export with tokens and serial numbers removed
+
+Wattpane Pro:
+
+- Up to four devices of different brands in one picture, with car charging kept apart from home use
+- Wall Kiosk for iPad
+- Widgets for the Home Screen, Lock Screen and StandBy
+- Live Activity while the car charges
+- Savings estimate from your own tariff
+- Amber Night theme
+
+### What Wattpane does not do
+
+- It cannot control anything. Wattpane only reads, and never sends a command to an inverter, battery or charger.
+- It is not a billing-grade meter. The figures are for information, and there are no safety or outage alerts.
+- It only reads devices on your local network. Public internet addresses are refused.
+- It is not made, endorsed or supported by any device manufacturer.
+
+### Questions
+
+**Does it work when the manufacturer’s cloud is down?** Yes, as long as your home network is running and the local interface is switched on in the device. Wattpane never contacts the cloud.
+
+**Can I look at my house while I am away?** Not directly, because Wattpane refuses public addresses. If your router offers a VPN, connect to your home network with it first.
+
+**Why does the curve have gaps?** Readings are recorded while Wattpane is open or in Wall Kiosk. Missing values stay empty and are never written as zero.
+
+**Is my KOSTAL inverter supported?** Wattpane lists the Plenticore, read over Modbus TCP on port 1502. We do not list other KOSTAL series.
+
+### Privacy
+
+Wattpane sends no data to us. Addresses, readings and tariffs stay on your iPhone or iPad, and the sonnen token is kept in the iOS Keychain.
+
+Independent local display compatible with open LAN interfaces from Fronius, KOSTAL, go-e and sonnen. Not affiliated with any manufacturer. For information only; not a billing-grade meter.
+
+### Guide: How to read Fronius, KOSTAL, go-e and sonnen over your own network
+
+https://enciworks.top/wattpane/supported-inverters/ (first published 2026-12-20, last updated 2026-12-25)
+
+All four makes answer requests inside the home network, without their cloud. You have to switch the interface on first. The table shows what each one is called and where it listens.
+
+#### At a glance
+
+| Device | Interface | Address | Needs |
+| --- | --- | --- | --- |
+| Fronius Symo, Primo, GEN24 | Solar API v1 | `GET /solar_api/v1/GetPowerFlowRealtimeData.fcgi` | Solar API switched on |
+| KOSTAL Plenticore | Modbus TCP | port `1502`, unit ID `71` | Modbus switched on |
+| go-e Charger | HTTP API v2 | `GET /api/status` | HTTP API v2 switched on |
+| sonnenBatterie | Read API v2 | `GET /api/v2/latestdata` | Read API switched on, and its token |
+
+#### Fronius
+
+1. Type the inverter’s IP address into a browser on the same Wi-Fi.
+2. Open Communication, then Solar API, and switch on “Activate communication via Solar API”.
+3. Open the address from the table. The reply is JSON.
+
+On GEN24 inverters with newer firmware, the interface is off when the inverter is delivered.
+
+The site values are `P_PV` for generation, `P_Grid` for the grid, `P_Akku` for the battery and `P_Load` for consumption. GEN24 inverters may redirect to HTTPS with a certificate they issued themselves, so a client has to let you confirm it.
+
+#### KOSTAL Plenticore
+
+1. Open the inverter’s web interface and sign in as plant owner.
+2. Open Settings, then Modbus/SunSpec (TCP), and activate Modbus.
+3. Connect to port 1502 with unit ID 71.
+
+KOSTAL’s default byte order is little-endian. If the values look impossible, the inverter may be set to big-endian. The inverter answers with registers rather than text, so you need a program that speaks Modbus.
+
+#### go-e Charger
+
+Switch on the HTTP API v2 in the go-e app. A request can be limited to the values you need, which go-e recommends to reduce the load on the charger:
+
+```
+http://<charger-ip>/api/status?filter=car,nrg,alw,amp
+```
+
+Older chargers without API v2 answer at `/status` instead.
+
+#### sonnenBatterie
+
+1. Type the battery’s IP address into a browser on the same Wi-Fi and sign in.
+2. Open Software-Integration, switch on the Read API and copy the token.
+3. Send the token with each request in the header `Auth-Token`.
+
+The reply contains two charge levels. `USOC` is the part you can use, `RSOC` the level of the cells.
+
+#### If a device does not answer
+
+- Check that both are on the same network. Guest Wi-Fi is often separated.
+- Give the device a fixed address in the router, so that it does not change.
+- Do not open these ports to the internet. To look in from outside, connect to your home network through your router’s VPN first.
+
+#### Where this stops
+
+The steps cover reading values, not control. Menu names can differ between firmware versions. We do not list KOSTAL series other than the Plenticore, and we found no public interface document from sonnen to link to.
+
+#### Seeing the values on an iPhone or iPad
+
+Wattpane reads these four interfaces and shows them as one picture. One device is free: https://enciworks.top/wattpane/
+
+#### Sources
+
+- [Fronius: Solar API V1, PDF](https://www.fronius.com/en/~/downloads/Solar%20Energy/Operating%20Instructions/42,0410,2012.pdf)
+- [Fronius: Symo GEN24 operating instructions](https://manuals.fronius.com/html/4204260315/en-US.html)
+- [KOSTAL: Modbus/SunSpec (TCP), Plenticore G3 manual](https://documents.kostal.com/PLENTICORE-G3/BA/en-GB/473015051.html)
+- [KOSTAL: interface description Modbus (TCP) and SunSpec, PDF](https://www.kostal-solar-electric.com/fileadmin/downloadcenter/kse/BA/Protokollbeschreibung/BA_KOSTAL_Interface_MODBUS-TCP_SunSpec_with_Control.pdf)
+- [go-e: HTTP API v2](https://github.com/goecharger/go-eCharger-API-v2/blob/main/http-en.md)
+
+Fronius, KOSTAL, go-e and sonnen are trademarks of their owners. This guide is independent and not affiliated with any of them.
+
+## Keypane
+
+- Page: https://enciworks.top/keypane/
+- App Store: https://apps.apple.com/app/id6847902021
+- Name in the App Store: Keypane: Local Hub Remote
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: English, Deutsch, Français, Nederlands, Italiano, Español
+- Privacy policy: https://enciworks.top/keypane/privacy/#en
+- Support: https://enciworks.top/keypane/support/#en
+
+Keypane sends commands straight to the hub on your network. It keeps working when your internet connection or the manufacturer’s cloud is down.
+
+### Activities and remote side by side on iPad
+
+The left column starts and switches activities and turns everything off. The right side holds the remote. When someone picks up the physical remote, the screen follows. Choose the dark theme or this light one.
+
+### Keys from several devices on one page
+
+A Custom Deck puts the TV’s inputs next to the receiver’s volume and the player’s controls. You can also open each device and use every key the hub knows for it.
+
+### A remote for the dark
+
+Cinema Table dims everything but the keys and keeps the screen on, so an iPhone or iPad can lie on the table during the film.
+
+### What it works with
+
+You need a Harmony Hub that is already set up, on the same home network as your iPhone or iPad.
+
+| Part | How Keypane uses it |
+| --- | --- |
+| Harmony Hub (with its saved activities and devices) | Local HTTP and WebSocket interface, port 8088 |
+| Home network (same Wi-Fi, or a separate segment) | Finds the hub automatically, or you type its local IP address |
+| Shortcuts (Pro) | Widgets, Control Center and Siri start an activity or All Off |
+
+Connecting a hub is free, so check that yours answers before you buy Pro.
+
+### What is free, what Pro adds
+
+Keypane Pro costs $9.99 in the US App Store, once. There is no subscription. Prices differ by country, and the App Store price applies. Keypane Pro can be shared through Family Sharing.
+
+Free:
+
+- One real hub
+- Start and switch all activities
+- All Off
+- The complete Demo Living Room, including Pro features
+
+Keypane Pro:
+
+- Direction pad and every key of every device
+- Custom Decks
+- Several hubs
+- Widgets, Control Center and Siri Shortcuts
+- Cinema Table, always on
+- Local backup of the hub configuration as JSON
+
+### What Keypane does not do
+
+- It cannot teach the hub anything new. Keypane uses the devices and activities already saved there. For a new device brand or different infrared codes you still need the manufacturer’s setup tool.
+- It does not work away from home, or if the hub’s local interface has been turned off.
+- It is not made, endorsed or supported by Logitech.
+
+### Questions
+
+**Does it work without internet?** Yes, as long as your Wi-Fi is running. Commands go from the iPhone or iPad to the hub inside your home network.
+
+**Do I need to sign in to a Harmony account?** No. Keypane has no sign-in. The hub must have been set up once with the manufacturer’s tool.
+
+**Do I have to enable XMPP?** No. Keypane uses port 8088, not the older XMPP interface on port 5222.
+
+**My hub is on a separate VLAN. Does that work?** Yes. Enter the hub’s local IP address and allow TCP port 8088 between the two segments in your router.
+
+### Privacy
+
+Keypane sends no data to us. The hub’s reply contains the email address of the Harmony account; Keypane discards it while reading and never stores it.
+
+Independent local remote compatible with Harmony Hub (port 8088). Not affiliated with, endorsed or sponsored by Logitech.
+
+### Guide: How to control a Harmony Hub locally, without the cloud
+
+https://enciworks.top/keypane/harmony-hub-local-control/ (first published 2026-12-20, last updated 2026-12-25)
+
+A Harmony Hub that has been set up once accepts commands inside your home network on TCP port 8088. Starting activities and pressing keys needs neither internet nor a login. Changing what is stored on the hub still needs Logitech’s own software.
+
+#### What works locally, and what does not
+
+| Task | On your own network | With Logitech’s software |
+| --- | --- | --- |
+| Start or switch an activity | Yes | Yes |
+| Turn everything off | Yes | Yes |
+| Press or hold a key of a saved device | Yes | Yes |
+| See which activity is running | Yes | Yes |
+| Add a new device or brand | No | Yes |
+| Change infrared codes or an activity’s steps | No | Yes |
+
+#### How the local connection works
+
+1. An HTTP `POST` to `http://<hub-ip>:8088/` asks for `setup.account?getProvisionInfo`. The reply contains `activeRemoteId`, which the next step needs.
+2. A WebSocket on the same port carries the rest: the list of activities and devices, key presses, and starting an activity.
+3. The hub also sends a `stateDigest` message when something changes, for example when someone uses the physical remote.
+
+The first reply also contains the email address of the Harmony account. A program that only wants to control the hub has no reason to keep it.
+
+The device list can be large in a home cinema. Make sure your program accepts WebSocket messages larger than 1 MB.
+
+#### Setting it up
+
+1. Check that the hub is powered and on your Wi-Fi.
+2. In the router, reserve a fixed IP address for the hub.
+3. If the hub is on a separate VLAN, allow TCP port 8088 from your phone’s network to the hub.
+4. Do not open port 8088 to the internet. The interface asks for no password.
+
+The older XMPP interface on port 5222 is a different route and has to be switched on in the hub’s settings. Port 8088 does not depend on it.
+
+#### What Logitech has said
+
+Logitech announced that it no longer makes Harmony remotes. The same notice says it plans to keep maintaining the Harmony database and software. That is a plan, not a date, so set up the devices you need while the software is available.
+
+#### Where this stops
+
+The port 8088 interface is not officially documented, and a firmware update could change it. It does not work from outside your home network.
+
+#### Doing this from an iPhone or iPad
+
+Keypane uses this interface. Activities and All Off are free for one hub: https://enciworks.top/keypane/
+
+#### Sources
+
+- [Logitech: Harmony Remote Manufacturing, Service and Support Update](https://support.myharmony.com/en-ls/harmony-remote-manufacturing-update)
+
+Logitech and Harmony are trademarks of Logitech. This guide is independent and not affiliated with Logitech.
+
+## Pegcraft
+
+- Page: https://enciworks.top/pegcraft/
+- App Store: https://apps.apple.com/app/id6847902274
+- Name in the App Store: Pegcraft: Cribbage & Coach
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: English
+- Privacy policy: https://enciworks.top/pegcraft/privacy/#en
+- Support: https://enciworks.top/pegcraft/support/#en
+
+Play two-handed cribbage against the computer, offline. After you lay away two cards, Pegcraft shows how the other 14 choices compare, and why.
+
+### All 15 discards, ranked
+
+The four cards you keep are scored against all 46 possible starters. The crib is added or subtracted as an average from a table. You see the spread of outcomes and the reason in plain English, beside the board on iPad.
+
+### The same six cards for everyone, each day
+
+The Daily Hand is worked out from the date on your device, so it needs no internet. Lay away, count, compare, and share a card that doesn’t give the hand away.
+
+### Practise counting until it is quick
+
+Muggins Camp deals hands and cribs for you to count. It then lights up every fifteen, pair, run, flush and nobs. Rush gives you 60 seconds.
+
+### What is free, what Coaching adds
+
+Pegcraft Coaching costs $14.99 in the US App Store, once. There is no subscription. Prices differ by country, and the App Store price applies. Pegcraft Coaching can be shared through Family Sharing.
+
+Free:
+
+- Unlimited games against the Club opponent
+- All five lessons and the cheat sheet
+- The Daily Hand
+- Three full discard analyses a day
+- Five Muggins hands a day
+
+Pegcraft Coaching:
+
+- Unlimited discard analysis, also in Discard Lab
+- Card-by-card pegging advice and review
+- The full Muggins Camp with 60-second Rush
+- Tournament and Master opponents
+- My Hands, to go back over your own deals
+- Two more boards
+
+### What Pegcraft does not do
+
+- It does not give you a chance of winning. Hand points are exact over 46 cuts, but the crib value is an average, so the net figure is an estimate of points per deal.
+- There is no online play. You play against the computer.
+
+### Questions
+
+**Does the computer cheat?** No. The cards are shuffled from a seed before play starts, and the computer opponent never sees your hand. The Fair Shuffle Inspector under Profile shows the seed of a game.
+
+**Can I check a hand from a real game?** Yes. Enter any six cards in Discard Lab and say whose crib it is. It shares the free limit of three analyses a day.
+
+**Is it readable without glasses?** Card faces come in four sizes, four-colour suits are optional, and the app supports Dynamic Type and VoiceOver. There is also a left-handed layout.
+
+**Does it need internet?** No. Games, lessons, analysis and the Daily Hand all work offline.
+
+### Privacy
+
+Pegcraft sends no data to us and asks for no permissions. Your games and statistics stay on your device.
+
+### Guide: How to work out the best cribbage discard
+
+https://enciworks.top/pegcraft/cribbage-discard-guide/ (first published 2026-12-20, last updated 2026-12-25)
+
+Score the four cards you would keep against each of the 46 cards that could be cut, and take the average. Then add the average value of your two discards if the crib is yours, or subtract it if it is your opponent’s. The highest result is the best discard on average.
+
+#### Why there are 690 counts in one decision
+
+You hold six cards and lay away two, which gives 15 possible discards. That leaves 52 − 6 = 46 cards that could turn up as the starter. Checking every case means counting 15 × 46 = 690 five-card hands.
+
+#### A hand, worked through
+
+You are dealt 5♣ 5♦ 6♥ 7♥ J♥ K♦, and the crib is your opponent’s. These are the four best discards and two poor ones:
+
+| Lay away | Keep | Hand average | Crib | Net |
+| --- | --- | --- | --- | --- |
+| J♥ K♦ | 5♣ 5♦ 6♥ 7♥ | 12.22 | −4.00 | 8.22 |
+| 6♥ 7♥ | 5♣ 5♦ J♥ K♦ | 12.39 | −5.25 | 7.14 |
+| 7♥ K♦ | 5♣ 5♦ 6♥ J♥ | 9.48 | −3.10 | 6.38 |
+| 6♥ K♦ | 5♣ 5♦ 7♥ J♥ | 8.96 | −3.10 | 5.86 |
+| 5♣ K♦ | 5♦ 6♥ 7♥ J♥ | 7.96 | −6.50 | 1.46 |
+| 5♣ 5♦ | 6♥ 7♥ J♥ K♦ | 2.09 | −8.60 | −6.51 |
+
+The hand average is exact. For 5♣ 5♦ 6♥ 7♥ the 46 cuts add up to 562 points, and 562 ÷ 46 = 12.22. It never scores less than 8: a pair for 2, and two runs of three for 6.
+
+Keeping 5♣ 5♦ J♥ K♦ scores slightly more in the hand. It still loses, because 6♥ 7♥ is a good start for your opponent’s crib.
+
+#### The same cards when the crib is yours
+
+Now the crib is added. Laying away 6♥ 7♥ gives 12.39 + 5.25 = 17.64, and J♥ K♦ gives 12.22 + 4.00 = 16.22. The best discard changes, although the cards are the same. Always ask whose crib it is first.
+
+#### What the numbers cannot tell you
+
+- The crib figures are averages from a table for two cards. What really goes into the crib depends on your opponent, so the net figure is an estimate.
+- The result is points per deal, not a chance of winning. Near 121, a safe eight can be worth more than a higher average.
+- Pegging is not included. Cards that peg well can be worth keeping when two choices are close.
+
+#### Rules used in the count
+
+Fifteens and pairs score 2. A run scores one point per card. Four cards of one suit in the hand score 4, or 5 with the starter. In the crib, a flush needs all five cards. The jack of the starter’s suit scores 1.
+
+#### Checking your own hands
+
+Discard Lab in Pegcraft does this for any six cards. Three analyses a day are free: https://enciworks.top/pegcraft/
+
+#### Sources
+
+- [Pagat: rules of six-card cribbage](https://www.pagat.com/adders/crib6.html)
+- [American Cribbage Congress: rules](https://www.cribbage.org/NewSite/rules/default.php)
+
+## SplitLap (SPLIT)
+
+- Page: https://enciworks.top/split/
+- App Store: https://apps.apple.com/app/id6848413477
+- Name in the App Store: SplitLap - Track & Lap Review
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 17 or later
+- Languages: English, 简体中文
+- Privacy policy: https://enciworks.top/split/privacy/#en
+- Support: https://enciworks.top/split/support/#en
+
+SplitLap, shown as SPLIT inside the app, finds the corner you want to work on, keeps your note next to the frame, and puts the next clip beside it.
+
+### Two laps on track at the same time
+
+Load a timing CSV and replay two of your laps in 3D, or your fastest lap against a theoretical one put together from your best three sectors. Switch between chase, side and top-down cameras, and export a clip.
+
+### Go out with one thing to fix
+
+Pause the video at a corner and tap “Remember This” to keep the frame with a braking point, gear and a note, typed or spoken. Pin one as your next-session focus, and the next clip opens on that corner.
+
+### See where your pace varies
+
+With lap times loaded, SplitLap shows your best lap, best five in a row, clean-lap average and the turn that varies most. Tap a lap to leave it out when you were held up.
+
+### Files it reads
+
+A plain onboard clip is enough to compare corners. Timing files add laps, sectors and 3D.
+
+| File | What you can do with it |
+| --- | --- |
+| Video (MP4 or MOV) | Frame-by-frame review, notes, side-by-side comparison |
+| GoPro MP4 (with a GPS track) | Suggests the same place on track in both clips |
+| Timing CSV (point-by-point laps, UTF-8) | Pace, sectors, 3D laps, video and data together. Preliminary |
+| AiM Race Studio CSV (full session with GPS) | Recognised without renaming columns. Preliminary |
+
+The CSV and AiM import are new in version 1.1.0. Other loggers’ exports may need their columns matched by hand.
+
+### What it costs
+
+Nothing. Every feature is included. There are no ads, in-app purchases or subscriptions.
+
+Included:
+
+- Video review, corner notes and voice notes with transcription on the device
+- Side-by-side comparison of two clips
+- Lap pace, sectors and 3D laps from timing files
+- Export of clips, posters and a printable season yearbook
+- Private garage and track history
+
+### What SplitLap does not do
+
+- The 3D view and the theoretical lap are illustrations worked out from your data. Nobody has driven that lap.
+- Timing CSV and AiM import are at a preliminary stage in version 1.1.0. Check the figures against your timing sheet.
+- It is not a live timer for the car. You use it after you have parked.
+
+### Questions
+
+**I only have a phone or action-cam clip. Is that enough?** Yes. Stop both clips at the same landmark, such as a brake board or the start of a kerb, and they play in step. You can correct by single frames.
+
+**Does it change my original video?** No. SplitLap works on a copy inside the app. When you export a clip, its location and device details are removed.
+
+**Which columns does the CSV need?** Ten columns are required and four are optional. The guide lists them with units and limits.
+
+**Why is it called SPLIT on my Home Screen?** SplitLap and SPLIT are the same app. The App Store uses SplitLap in English and SPLIT in Chinese.
+
+### Privacy
+
+SplitLap sends no data to us. Videos, timing files and notes stay on your device, and speech is transcribed there too.
+
+GoPro and AiM are trademarks of their owners. SplitLap is not affiliated with, endorsed or sponsored by GoPro or AiM.
+
+### Guide: How to compare onboard clips and prepare a timing CSV
+
+https://enciworks.top/split/onboard-video-csv-guide/ (first published 2026-12-20, last updated 2026-12-25)
+
+Two ordinary clips are enough to compare a corner: stop both at the same landmark and play them together. To add lap times and 3D, SplitLap needs a point-by-point CSV with ten required columns, not a list of lap times.
+
+#### With video only
+
+1. Import the MP4 or MOV file. The original is not changed.
+2. Step frame by frame to the corner that felt slow, and save the frame with a braking point, gear and a short note.
+3. Choose one corner to work on in the next session.
+4. Afterwards, import the new clip. Stop both clips at the same brake board or the start of the same kerb, and play them together. Correct by one frame if needed.
+
+Some GoPro cameras write a GPS track into the MP4 file. If both clips have a usable track, SplitLap suggests the matching place.
+
+#### The CSV columns
+
+Save the file as UTF-8 with commas and decimal points. One file holds one session, one track layout and one car.
+
+| Column | Required | Content |
+| --- | --- | --- |
+| `session_id`, `layout_id`, `vehicle_id` | Yes | Up to 64 letters, digits, dots, hyphens or underscores |
+| `lap` | Yes | Lap number, from 1 |
+| `valid` | Yes | 1 for a complete clean lap, 0 for in, out and traffic laps |
+| `distance_m` | Yes | Metres along the same reference line, always increasing, no more than 50 m between points |
+| `elapsed_s` | Yes | Seconds since the start of the lap, from 0 |
+| `speed_kmh` | Yes | Speed. m/s and mph can be chosen when matching columns |
+| `x_m`, `y_m` | Yes | Position in metres. `latitude` and `longitude` in decimal degrees also work |
+| `video_time_s` | No | Seconds since the first frame of the video |
+| `throttle_pct`, `brake_bar`, `gear` | No | Throttle 0–100, brake pressure in bar, gear |
+
+[Download the header row (CSV)](https://enciworks.top/assets/split-csv-header.csv)
+
+#### What the rows look like
+
+Made-up values that show the format:
+
+```
+session_id,layout_id,vehicle_id,lap,valid,distance_m,elapsed_s,speed_kmh,x_m,y_m,video_time_s,throttle_pct,brake_bar,gear
+S1,VALLE-GP,CAR7,2,1,0.0,0.000,182.4,0.0,0.0,312.400,100,0,5
+S1,VALLE-GP,CAR7,2,1,25.0,0.493,182.9,24.9,1.8,312.893,100,0,5
+S1,VALLE-GP,CAR7,2,1,50.0,0.985,183.3,49.8,4.0,313.385,100,0,5
+```
+
+#### Limits
+
+- The file may be up to 50 MiB or 500,000 rows.
+- Each lap needs at least three points.
+- All valid laps must cover the same distance, because they are compared point by point.
+- `distance_m` and `elapsed_s` must increase within a lap.
+
+#### Matching data and video
+
+With `video_time_s`, SplitLap suggests the match itself if at least three points agree within 10 milliseconds and drift by less than 0.1%. The time counts from the first frame, not from the time of day.
+
+Without that column, stop the video at the start line or at any known lap time and set the match by hand.
+
+#### Files from AiM and other loggers
+
+From AiM Race Studio, export the full session as CSV with GPS and with a start/finish line set. SplitLap recognises the columns. This import is new in version 1.1.0 and preliminary.
+
+For other loggers you match the columns yourself when importing. We have not confirmed ready-made settings for them.
+
+#### The app
+
+SplitLap is free and works offline: https://enciworks.top/split/
+
+#### Sources
+
+- [GoPro: GPMF, the telemetry format inside GoPro MP4 files](https://github.com/gopro/gpmf-parser)
+- [AiM: RaceStudio 3 documentation](https://www.aim-sportline.com/docs/racestudio3/html/index.html)
+
+GoPro and AiM are trademarks of their owners. This guide is independent and not affiliated with either.
+
+## Amizu
+
+- Page: https://enciworks.top/amizu/
+- App Store: https://apps.apple.com/app/id6850709764
+- Name in the App Store: Amizu: Crochet Chart Proof
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: English, 日本語
+- Privacy policy: https://enciworks.top/amizu/privacy/#en
+- Support: https://enciworks.top/amizu/support/#en
+
+Amizu is for people who draw crochet charts for others to follow. It checks each stitch against the round below, marks the ones that were skipped or worked twice, and exports the chart as a PDF.
+
+### What you see in the proof is what the PDF contains
+
+Choose A4 or Letter and set the chart size. Include round numbers, a symbol key, your name, the written pattern and a 100 mm ruler to check that it was printed at full size.
+
+### Draw one repeat, then pull
+
+Press a symbol and the next position moves along by itself. Select the stitches that belong together and pull to change how often they repeat around the ring.
+
+### The chart, also in words
+
+Amizu writes the pattern out from the chart, in Japanese or in English with US terms. You can copy it, share it or print it under the chart.
+
+### What is free, what the full version adds
+
+The full version costs ¥2,400 in the Japanese App Store, once. There is no subscription. Prices differ by country, and the App Store price applies. The full version can be shared through Family Sharing.
+
+Free:
+
+- The sample and one chart of your own
+- The complete check, without limits
+- PDF export when the chart fits on one sheet
+
+Full version:
+
+- As many charts as you like
+- Large charts split across several sheets
+- The Pattern Book, for motifs you use often
+
+### What Amizu does not do
+
+- It does not predict how the fabric will look or measure. The check covers connections and stitch counts only.
+- It does not offer other symbol sets. Symbols follow the Japanese standard, and English names are US terms.
+
+### Questions
+
+**Which stitches can I draw?** Chain, slip stitch, single crochet, back loop single crochet, half double, double and treble crochet, front and back post double crochet, puff, picot, increases and decreases. You can also work several stitches into one stitch or around a chain space.
+
+**Can I work in rounds and in rows?** Yes. Start from a magic ring, a chain ring or a foundation chain.
+
+**The total is right. Can the check still find something?** Yes. It follows every connection, so a stitch worked into the wrong place is reported even when the round has the right number of stitches.
+
+**What happens to my charts if I don’t buy?** Every chart you have made always opens and exports, as long as it fits on one sheet. Amizu needs no account and works offline.
+
+### Privacy
+
+Amizu sends no data to us and asks for no permissions. Your charts stay on your device until you export, share or print them.
+
+## Evenhead
+
+- Page: https://enciworks.top/evenhead/
+- App Store: https://apps.apple.com/app/id6850709970
+- Name in the App Store: Evenhead: Drum Tuner
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 17 or later
+- Languages: English, Deutsch, Français, Español, Italiano, Português (Brasil), Nederlands, 日本語, 한국어, 繁體中文, 简体中文
+- Privacy policy: https://enciworks.top/evenhead/privacy/#en
+- Support: https://enciworks.top/evenhead/support/#en
+
+Put your iPhone or iPad by the rim and tap beside each lug. Evenhead shows which ones sound higher or lower than the rest. Adjust, measure again and watch the ring come round.
+
+### Three matching taps make a reading
+
+A tap that is unclear, too quiet or doubled doesn’t count, and the app tells you why. The numbers are large enough to read from the drum stool, and the drumhead on screen moves with the sound.
+
+### Even, or at the pitch you want
+
+Choose the drum, its 4 to 12 lugs and the head. The lugs are compared with the median of that head, or with a target pitch you set. A drawing shows where to put the phone.
+
+### Compare with an earlier measurement
+
+The full version puts any earlier measurement and the latest one on the same scale, lug by lug. Top and bottom heads are kept apart.
+
+### What is free, what the full version adds
+
+The full version costs $14.99 in the US App Store, once. There is no subscription. Prices differ by country, and the App Store price applies. The full version can be shared through Family Sharing.
+
+Free:
+
+- One drum, measured as often as you like
+- Both heads of that drum
+- A built-in sample that needs no microphone
+
+Full version:
+
+- Every drum and kit you own
+- Any earlier measurement compared with the latest
+- The reference pitch, played aloud
+
+### What Evenhead does not do
+
+- It does not measure tension. It compares the pitch beside each lug on one head.
+- It cannot tell you how far to turn the key.
+- It cannot fully separate lugs that face each other. They ring together and often read alike.
+- It does not work well in a loud room or next to drums that ring along.
+
+### Questions
+
+**Where do I put the phone?** By the rim next to lug 1. With 4, 8 or 12 lugs, put it between lugs 1 and 2. Leave it there until the whole head is measured.
+
+**What does “even within ±8 cents” mean?** A cent is a hundredth of a semitone. In this case no lug is more than 8 cents away from the reference pitch.
+
+**Which lug do I turn first?** Start with the two that stand out most. Adjust them, measure again and repeat until the ring is round enough for you.
+
+**Does it need internet or an account?** No. Evenhead works offline and has no account and no ads.
+
+### Privacy
+
+Evenhead sends no data to us. It uses the microphone only while you measure; the sound is analysed in memory and is not recorded, stored or sent.
+
+## Jass Coach
+
+- Page: https://enciworks.top/jasscoach/en/
+- App Store: https://apps.apple.com/app/id6850710222
+- Name in the App Store: Jass Coach: Learn Schieber
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: Deutsch, English, Français, Italiano
+- Privacy policy: https://enciworks.top/jasscoach/privacy/#en
+- Support: https://enciworks.top/jasscoach/support/#en
+
+Schieber is the classic Swiss Jass game for two pairs. You play alone and offline against the computer, and after each trick you can look up what it revealed.
+
+### When the hand is over, every card is face up
+
+The notebook takes you back trick by trick, with all four hands visible and a note of what was certain from when. With the full version you can play on from any trick with the real cards.
+
+### “Why?” keeps certain and inferred apart
+
+“Certain” follows from the rules and the cards on the table. “Inferred” follows only from your agreement with your partner. Tap a sentence and the cards that prove it light up.
+
+### 51 short exercises
+
+What may I play? What is certain? What is still out? Which card is better? 19 exercises are free, and the full version has all 51.
+
+### The rules it plays
+
+Jass Coach concentrates on one form of Schieber.
+
+| Rule | In Jass Coach |
+| --- | --- |
+| Players | Four, two against two. The computer plays three of them |
+| Trumps | One of the four suits |
+| Hand | Nine tricks, 157 points |
+| Cards | French or Swiss German, with four-colour suits if you like |
+
+### What is free, what the full version adds
+
+The full version costs CHF 14.90 in the Swiss App Store, once. There is no subscription. Prices differ by country, and the App Store price applies. The full version can be shared through Family Sharing.
+
+Free:
+
+- Unlimited hands
+- Rules help
+- “Why?” after every trick
+- 19 exercises
+
+Full version:
+
+- Try another card: the app plays both cards out across hundreds of possible deals and shows the difference with its range of uncertainty
+- Play on from any trick once the hand is over
+- All 51 exercises
+
+### What is not included
+
+- It plays only four-player Schieber with a trump suit: nine tricks, 157 points.
+- Obenabe, Undenufe, Slalom, Weis, Stöck, Match and multipliers are missing.
+- You cannot play online against other people.
+
+### Questions
+
+**Can the computer players see my cards?** No. Each one sees only its own cards and what was played. The coach does not reveal the others’ cards during a hand either.
+
+**Is it suitable for beginners?** Yes. Rules help shows which cards you may play, and the exercises start with the basics. Knowing what a trick and a trump are will help.
+
+**Do I need internet?** No, only for the download and the purchase.
+
+**How exact is “Try another card”?** It is an estimate from hundreds of possible deals. That is why the range of uncertainty is always shown with it.
+
+### Privacy
+
+Jass Coach sends no data to us and asks for no permissions. Your hands, exercise progress and settings stay on your device.
+
+## HoopProof
+
+- Page: https://enciworks.top/hoopproof/
+- Not released yet, coming to the App Store.
+- Name in the App Store: HoopProof: Embroidery Viewer
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: English, Deutsch
+- Privacy policy: https://enciworks.top/hoopproof/privacy/#en
+- Support: https://enciworks.top/hoopproof/support/#en
+
+HoopProof checks that a design fits your hoop before you start. While the machine stitches, it counts down to the next thread change and tells you which color comes next.
+
+### Does it fit? Get the answer in millimeters
+
+Open a design and HoopProof measures it against 4×4, 5×7, 6×10 and 8×12 hoops, or a hoop you add yourself. If it is too wide, you see where it goes over and which of your hoops would work.
+
+### It learns the pace of your machine
+
+Tap “It stopped” when the machine stops for a thread change. HoopProof compares that with its estimate and adjusts the next countdown. You can also see the time on the Lock Screen.
+
+### Remember what worked
+
+Keep a recipe card for a finished piece with its fabric, stabilizer, needle and a photo. Print it, save it as a PDF, or stitch the design again from the card.
+
+### Designs and hoops
+
+HoopProof works from the design file, so it does not matter which brand of machine you own.
+
+| What | In HoopProof |
+| --- | --- |
+| DST | Supported |
+| PES, JEF, EXP | Still being tested |
+| VP3 | Not supported |
+| ZIP downloads | Opened directly, with the designs sorted by hoop |
+| No file at hand | Type in the colors and stitch counts |
+| Hoops | 4×4, 5×7, 6×10, 8×12 and your own sizes |
+
+### What is free, what you pay for
+
+Unlimited timing is a one-time purchase. There is no subscription. The price will be shown in the App Store. Prices differ by country, and the App Store price applies. Family Sharing is not available.
+
+Free:
+
+- The hoop check for every design
+- Recipe cards with photos, printing and PDF
+- Your first 3 finished timed runs
+
+Unlimited timing:
+
+- Countdowns and alerts for every run
+- The countdown on the Lock Screen
+- Several machines at once, and several pieces per run
+
+### What HoopProof does not do
+
+- It is not connected to your machine. Every time is an estimate based on the stitch count and the stops you tap.
+- It cannot tell when a thread breaks or the bobbin runs out. Stay near the machine while it runs.
+- It reads DST files. PES, JEF and EXP are still being tested, and VP3 is not supported.
+- It does not turn photos into embroidery, and it does not edit or convert designs.
+
+### Questions
+
+**Does it work with my embroidery machine?** It does not connect to the machine, so the brand does not matter. What matters is the design file: DST works, while PES, JEF and EXP are still being tested.
+
+**How accurate is the countdown?** The first one is an estimate from the stitch count and speed. It gets closer when you tap “It stopped” at each thread change. Pauses, thread breaks and slower stitching still shift it.
+
+**How will I be told about the next change?** With a notification, and with the countdown on the Lock Screen. On iOS 26.1 or later you can choose an alarm instead.
+
+**Do I need an account or the Internet?** No account. The Internet is needed only to download the app and to buy unlimited timing.
+
+### Privacy
+
+HoopProof sends no data to us. Your designs, photos and recipe cards stay on your device until you print or share something yourself.
+
+DST, PES, JEF, EXP and VP3 are names of embroidery file formats and are used only to describe compatibility. HoopProof is an independent app and is not affiliated with any maker of embroidery machines.
+
+## PaperHex
+
+- Page: https://enciworks.top/paperhex/
+- Not released yet, coming to the App Store.
+- Name in the App Store: PaperHex: EPP Quilt Designer
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: English
+- Privacy policy: https://enciworks.top/paperhex/privacy/#en
+- Support: https://enciworks.top/paperhex/support/#en
+
+PaperHex is for English paper piecing. Drag a corner to size the quilt, see how many papers and how much fabric it takes, then tick off the flowers as you sew them.
+
+### What to buy and how to cut it
+
+For every fabric you see the yards, the number of strips and how wide to cut them. Set the usable width of your cloth and how much to fold over. Later, switch to what is still left to sew.
+
+### Pick up your basket and carry on
+
+PaperHex shows the next flower with its center, petals and path pieces. Mark it as made, join a few to the quilt, and see how many papers are free again.
+
+### Print fewer papers than hexies
+
+Papers come out as you sew and can be used again. PaperHex works out how many you need at once and prints them on Letter or A4. A test page shows whether your printer keeps the size.
+
+### What is free, what the full version adds
+
+The full version is a one-time purchase. There is no subscription. The price will be shown in the App Store. Prices differ by country, and the App Store price applies. Family Sharing is not available.
+
+Free:
+
+- Papers for any quilt, with the printer check
+- Everything for quilts of up to 120 hexies
+- One large quilt with all design tools, its first 10 flowers and the cutting list for its first fabric
+
+Full version:
+
+- Every flower counted, in quilts of any size
+- The cutting list for every fabric
+- A printed layout map with numbered flowers
+- As many large quilts as you like
+
+### What PaperHex does not do
+
+- It plans hexagons only, no diamonds, jewels or other shapes.
+- Fabric amounts include nothing extra for matching prints, cutting mistakes or shrinking.
+- Once you have sewn flowers, the hexie size and the layout can no longer be changed.
+- Quilts do not sync between devices. You move them with a backup file.
+
+### Questions
+
+**Can I use my own fabrics?** Yes. Pick a photo of the fabric and say how many inches of cloth it shows. The print then appears at its true size on the quilt.
+
+**I am already halfway through a quilt. Can I still use it?** Yes. Set up the quilt, then slide a finger over the flowers you have already sewn.
+
+**How does the printer check work?** It prints one page that you compare with a bank card, which has the same size everywhere. The card is only a ruler, and the app never asks for its number.
+
+**Inches or centimeters?** Both. Papers print on Letter or A4.
+
+**Does it work offline?** Yes. The Internet is needed only for the download and the purchase.
+
+### Privacy
+
+PaperHex sends no data to us and asks for no permissions. Your quilts and fabric photos stay on your device until you print or share something yourself.
+
+## Kimariji Keiko (決まり字稽古)
+
+- Page: https://enciworks.top/kimariji/en/
+- Not released yet, coming to the App Store.
+- Name in the App Store: 決まり字稽古 ― 百人一首かるた練習
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: 日本語
+- Privacy policy: https://enciworks.top/kimariji/privacy/#en
+- Support: https://enciworks.top/kimariji/support/#en
+
+Kimariji Keiko is solo practice for competitive karuta. You hear a poem begin and take its card. The app then shows how many syllables were enough to know it at that moment.
+
+### A notebook made of a hundred cards
+
+The better you have taken a card lately, the darker its ink. Cards that have not come up yet stay face down, so you can see at a glance what to work on.
+
+### Deciding syllables get shorter during a game
+
+A poem that normally needs four syllables may need only one after similar poems have been read. The app shows both, the original length and the one that counts now.
+
+### Tell similar openings apart
+
+Poems that begin alike are lined up so you can hear where they part. Then try six questions.
+
+### What is free, what the full version adds
+
+The full version is a one-time purchase. There is no subscription. The price will be shown in the App Store. Prices differ by country, and the App Store price applies. Family Sharing is not available.
+
+Free:
+
+- Today’s practice: twenty poems, once a day
+- Practice with seventeen cards, without a limit
+- One listening set
+- The notebook
+
+Full version:
+
+- Today’s practice as often as you like
+- Endings with twelve, twenty or thirty cards
+- The layout of a real match
+- All listening sets
+
+### What Kimariji Keiko does not do
+
+- It is not translated. The app is in Japanese only, and you need to read hiragana.
+- It is for practicing alone. You cannot play against other people.
+- The match layout has fifty cards only on iPad and on an open iPhone Duo. On iPhone it has twenty-five in portrait, and it is not available on small models.
+- Wireless earphones delay the sound, so the speed of your hand cannot be compared.
+
+### Questions
+
+**What is a kimariji?** The first syllables of a poem that are enough to tell it from all the others. It can get shorter during a game, once similar poems have been read.
+
+**What is competitive karuta?** A Japanese game in which a reader recites one of a hundred classical poems and the players race to take the card with its second half.
+
+**Can I practice without sound?** Yes. In the settings you can switch from listening to following the syllables with your eyes.
+
+**Does it need the Internet?** Only for the download and the purchase.
+
+### Privacy
+
+Kimariji Keiko sends no data to us and does not use the microphone. Your practice records stay on your device.
+
+## Scopa Chiara
+
+- Page: https://enciworks.top/scopachiara/en/
+- Not released yet, coming to the App Store.
+- Name in the App Store: Scopa Chiara: Offline Cards
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: Italiano, English
+- Privacy policy: https://enciworks.top/scopachiara/privacy/#en
+- Support: https://enciworks.top/scopachiara/support/#en
+
+Scopa Chiara is the classic Italian card game for two, played alone and offline. After a hand you can swap seats and play the same deck again with your opponent’s cards.
+
+### The whole score, line by line
+
+Cards, coins, settebello, primiera and scopas are written out as if on squared paper. Below them are an estimate of who had the better cards and the code of the deck.
+
+### Same deck, other seat
+
+Swap seats and play the cards the computer had. Afterwards both results stand side by side, so you can see whether it was the cards or the play.
+
+### You choose what to take
+
+When a card can capture in more than one way, the app shows the options and you decide. The points below the cards help with adding up, and you can hide them.
+
+### What is free, what the full version adds
+
+The full version is a one-time purchase. There is no subscription. The price will be shown in the App Store. Prices differ by country, and the App Store price applies. Family Sharing is not available.
+
+Free:
+
+- As many matches as you like
+- All three opponents: calm, careful and expert
+- The hand of the day, from both seats
+- Your first seat swap
+- Five endgames to solve
+
+Full version:
+
+- Swap seats as often as you like
+- The double match: three decks, six hands
+- All 60 endgames
+- Open scores during a hand
+
+### What is not included
+
+- It has only classic Scopa for two. There is no Scopone and no play in pairs.
+- Variants such as re bello and napola are missing.
+- You cannot play online against other people.
+
+### Questions
+
+**Can the computer see my cards?** No. It knows its own cards, the table and what has already been played. The calm opponent looks only at the table, and the expert remembers every card that has come out.
+
+**Are the cards rigged?** The code of the deck is fixed before the first card is dealt, and you can read it after the hand. The same code always gives the same deck, so you can play it again and check.
+
+**How is a match won?** The match goes to 11 points. It uses 40 cards, and a sweep made with the very last card does not count as a scopa.
+
+**Is the app in English?** Yes, in Italian and English.
+
+**Does it need the Internet?** Only for the download and the purchase.
+
+### Privacy
+
+Scopa Chiara sends no data to us and asks for no permissions. Your matches and settings stay on your device.
+
+## Belote Claire
+
+- Page: https://enciworks.top/beloteclaire/en/
+- Not released yet, coming to the App Store.
+- Name in the App Store: Belote Claire: Coach Belote
+- Devices: iPhone, iPad, iPhone Duo with iOS or iPadOS 18 or later
+- Languages: Français
+- Privacy policy: https://enciworks.top/beloteclaire/privacy/#en
+- Support: https://enciworks.top/beloteclaire/support/#en
+
+Belote Claire shows you a hand and the turned-up card. You answer, and the app plays the same hand in a hundred deals to compare what both choices bring in.
+
+### Open any of the hundred deals
+
+Behind every result are deals you can look at. All four hands are open, you see who takes, and you can play the deal yourself.
+
+### The difference in points
+
+You see what each choice brings in on average, how often it succeeds and how often it fails. If the two are less than ten points apart, the app calls it a draw.
+
+### A rule of five for the table
+
+Count 3 for the jack of trumps, 2 for the nine, and 1 for every other trump or ace of another suit. At five, take. The app also tells you when the rule is wrong.
+
+### What is free, what the full version adds
+
+The full version is a one-time purchase. There is no subscription. The price will be shown in the App Store. Prices differ by country, and the App Store price applies. Family Sharing is not available.
+
+Free:
+
+- The table, without limits or ads
+- The rule of five
+- Exercise series 1 and 2
+- One complete analysis a day
+
+Full version:
+
+- As many of your own hands and deals as you like
+- Exercise series 3 to 7, then new hands
+- Your tendency: cautious or bold
+- The same deal from another player’s seat
+
+### What is not included
+
+- It has only classic Belote. There is no coinche, no sans-atout, no tout-atout and no sequences.
+- Results are estimates from randomly drawn deals, and the rule of five is sometimes wrong.
+- It is not translated. The app is in French only.
+- You cannot play online against other people.
+
+### Questions
+
+**Can the computer players see my cards?** No. At the table each one sees only its own hand and the cards played, even North, your partner.
+
+**Can I analyze a hand from last night?** Yes. Under “Ma main”, enter your five cards, the turned-up card and who dealt.
+
+**How long is a match?** One deal, 501 points or 1000 points. A deal is worth 162 points including the last trick, or 252 if one side takes every trick.
+
+**Does it need the Internet?** Only for the download and the purchase.
+
+### Privacy
+
+Belote Claire sends no data to us and asks for no permissions. Your hands and matches stay on your device.
