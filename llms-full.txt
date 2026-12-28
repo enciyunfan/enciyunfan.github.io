@@ -172,7 +172,7 @@ Fronius, KOSTAL, go-e and sonnen are trademarks of their owners. This guide is i
 - Privacy policy: https://enciworks.top/keypane/privacy/#en
 - Support: https://enciworks.top/keypane/support/#en
 
-Keypane sends commands straight to the hub on your network. It keeps working when your internet connection or the manufacturer’s cloud is down.
+Keypane sends commands straight to the hub on your network. They don’t pass through the manufacturer’s cloud, and you need no account.
 
 ### Activities and remote side by side on iPad
 
@@ -226,7 +226,7 @@ Keypane Pro:
 
 ### Questions
 
-**Does it work without internet?** Yes, as long as your Wi-Fi is running. Commands go from the iPhone or iPad to the hub inside your home network.
+**Does it work without internet?** Keypane itself only needs your Wi-Fi. Commands go from the iPhone or iPad to the hub inside your home network. The hub is another matter: during the Logitech outage in December 2026, some owners reported hubs that reacted late or not at all.
 
 **Do I need to sign in to a Harmony account?** No. Keypane has no sign-in. The hub must have been set up once with the manufacturer’s tool.
 
@@ -291,6 +291,72 @@ Keypane uses this interface. Activities and All Off are free for one hub: https:
 #### Sources
 
 - [Logitech: Harmony Remote Manufacturing, Service and Support Update](https://support.myharmony.com/en-ls/harmony-remote-manufacturing-update)
+
+Logitech and Harmony are trademarks of Logitech. This guide is independent and not affiliated with Logitech.
+
+### Guide: What still works with a Harmony Hub, and what depends on Logitech
+
+https://enciworks.top/keypane/harmony-hub-after-discontinuation/ (first published 2026-12-27, last updated 2026-12-27)
+
+Logitech stopped making Harmony remotes in 2021, but its Harmony service was still running in late December 2026. A hub that is already set up can be controlled inside your home network. Setting up a hub, adding devices, the Harmony app and voice control all need Logitech’s servers.
+
+#### What needs Logitech’s servers
+
+| Task | Needs Logitech’s servers | During the December 2026 outage |
+| --- | --- | --- |
+| Set up a hub, or set it up again after a reset | Yes | Unavailable |
+| Add a device or change an activity | Yes | Unavailable |
+| Harmony mobile app | Yes | Unavailable |
+| Alexa and Google Assistant | Yes | Unavailable |
+| Start an activity or press a key inside your home network | No | Slow or not working for some owners |
+
+The last column combines Logitech’s status page with what owners told the press. The sources are listed below.
+
+#### What Logitech has said and done
+
+| Date | What happened |
+| --- | --- |
+| April 10, 2021 | Logitech announces that it no longer makes Harmony remotes. It plans to continue service and support, and to maintain the database and software. It gives no end date. |
+| May 28, 2025 | Support ends for the old Harmony Remote Software. About 40 older remotes keep their settings but can no longer be changed. The list runs from the Harmony 510 to the 1100i and does not include the Harmony Hub. |
+| December 9 to 11, 2026 | Remote setup, the mobile app and voice control are unavailable for more than two days. Logitech calls it urgent system maintenance. |
+| December 27, 2026 | Logitech’s status page lists all Harmony services as operational. |
+
+#### What the outage showed
+
+Controlling a hub locally does not make it independent of the internet. During the outage some owners found that even their remote reacted late or not at all. According to press reports, the hub kept trying to reach servers that did not answer.
+
+Some owners got local control back by cutting the hub’s internet access and restarting it. Logitech has not confirmed that this works. Alexa and Google Assistant cannot reach the hub while it is blocked.
+
+#### What to do while everything works
+
+1. Check whether your remote is on Logitech’s list of models that can no longer be changed: https://harmonyremote.com/
+2. Add the devices and activities you need now. That is only possible while the servers are running.
+3. Do not reset a hub that works. Setting it up again needs Logitech’s servers.
+4. Reserve a fixed IP address for the hub in your router. You can then block its internet access quickly if the servers fail again, and lift the block afterwards.
+5. Try it once: disconnect the router from the internet for ten minutes and see which of your controls still react.
+6. Keep the original remote of every device.
+
+#### If the servers are switched off for good
+
+Logitech has not announced this. If it happens, new devices could no longer be added with Logitech’s software. The activities already stored on the hub might go on working inside the home network, but nobody has promised that.
+
+Two open-source projects want to replace Logitech’s servers, Harmony-NG and Melodious. Both change the software on the hub, and an interrupted installation can leave it unusable. We have not tried either of them.
+
+#### Doing this from an iPhone or iPad
+
+Keypane controls a hub inside your home network and does not use Logitech’s servers or an account. It cannot add devices to the hub. It was released after the December outage, so it has not been through one yet: https://enciworks.top/keypane/
+
+How the local connection works, with ports and router settings: https://enciworks.top/keypane/harmony-hub-local-control/
+
+#### Sources
+
+- [Logitech: Harmony Remote Manufacturing, Service and Support Update](https://support.myharmony.com/en-ls/harmony-remote-manufacturing-update)
+- [Logitech: Discontinuation of Logitech Harmony Remote Software, with the list of remotes](https://harmonyremote.com/)
+- [Logitech Status: Harmony incident, December 9 to 11, 2026](https://status.logitech.com/incidents/jx3py9j317wv)
+- [WeSpeakIoT: Logitech Harmony cloud outage](https://www.wespeakiot.com/logitech-harmony-cloud-outage/)
+- [Skimwire: Logitech Harmony outage, what still works](https://www.skimwire.com/logitech-harmony-outage-not-working-what-to-do/)
+- [Harmony-NG on GitHub](https://github.com/avias8/harmony-ng)
+- [Melodious on GitHub](https://github.com/schlambos/harmony-hub-control)
 
 Logitech and Harmony are trademarks of Logitech. This guide is independent and not affiliated with Logitech.
 
@@ -447,15 +513,22 @@ The CSV and AiM import are new in version 1.1.0. Other loggers’ exports may ne
 
 ### What it costs
 
-Nothing. Every feature is included. There are no ads, in-app purchases or subscriptions.
+From version 1.2.0, SPLIT Pro costs $19.99, once. There is no subscription. Anyone who installed the app before 1.2.0 gets Pro at no cost. There are no ads. Prices differ by country, and the App Store price applies. Family Sharing is not available for SPLIT Pro.
 
-Included:
+Free:
 
 - Video review, corner notes and voice notes with transcription on the device
 - Side-by-side comparison of two clips
 - Lap pace, sectors and 3D laps from timing files
 - Export of clips, posters and a printable season yearbook
 - Private garage and track history
+- The first 3 sessions with everything in Pro. They stay open afterwards
+
+SPLIT Pro:
+
+- Session Report for any number of sessions: your best lap and the corners that differ from your usual pace
+- Laps and report from an AiM camera original alone, if the video holds the full session data. Checked with a small number of recordings so far
+- Export of the report as a long image or an A4 PDF
 
 ### What SplitLap does not do
 
@@ -884,6 +957,85 @@ Full version:
 ### Privacy
 
 PaperHex sends no data to us and asks for no permissions. Your quilts and fabric photos stay on your device until you print or share something yourself.
+
+### Guide: How many hexagons do you need for a quilt?
+
+https://enciworks.top/paperhex/how-many-hexagons-for-a-quilt/ (first published 2026-12-27, last updated 2026-12-27)
+
+A 50 × 60 inch throw takes 1,224 hexagons with 1-inch sides, and a 90 × 95 inch queen takes 3,416. Hexagons for English paper piecing are measured along one side, not across, so a 1-inch hexie is about 1¾ inches from flat edge to flat edge.
+
+#### Hexagons by quilt size
+
+| Quilt, inches | ¾ in | 1 in | 1¼ in | 1½ in |
+| --- | --- | --- | --- | --- |
+| Pillow, 16 × 16 | 195 | 110 | 72 | 56 |
+| Baby, 36 × 45 | 1,188 | 675 | 440 | 306 |
+| Throw, 50 × 60 | 2,115 | 1,224 | 783 | 552 |
+| Twin, 66 × 90 | 4,130 | 2,385 | 1,548 | 1,080 |
+| Queen, 90 × 95 | 5,994 | 3,416 | 2,205 | 1,558 |
+| King, 108 × 108 | 8,148 | 4,599 | 2,958 | 2,107 |
+
+These counts are whole hexagons, set in straight columns with their points to the left and right. Once all four edges are trimmed straight, the quilt is at least the size shown. A quilt with its zigzag edge left on needs slightly fewer.
+
+There is no single standard for quilt sizes. Measure your bed or an existing quilt if the size matters.
+
+#### Work it out for any size
+
+`W` and `H` are the width and height of the finished quilt and `s` is the side of the hexagon, all in the same unit. Round both results up, then multiply them.
+
+```
+columns = 1 + (W − s) ÷ (1.5 × s)
+rows    = H ÷ (1.732 × s) + 0.5
+```
+
+For the throw with 1-inch hexies: 33.7 becomes 34 columns and 35.1 becomes 36 rows. 34 × 36 = 1,224.
+
+#### Check any chart in ten seconds
+
+Divide the area of the quilt by the area of one hexagon, which is 2.598 × side × side. No chart can go below that number, because the hexagons would not cover the quilt.
+
+For a 60 × 80 inch quilt with 1-inch hexies that is 4,800 ÷ 2.598, or 1,848. The real count is a few percent higher because of the edges. If a chart is far above or below that, it uses another size or measures the hexagon across.
+
+#### How many hexagons from a yard of fabric
+
+| Hexagon side | With ¼ in to fold over | With ⅜ in to fold over |
+| --- | --- | --- |
+| ¾ in | 380 per yard, strips 1⅞ in | 272 per yard, strips 2⅛ in |
+| 1 in | 256 per yard, strips 2¼ in | 196 per yard, strips 2½ in |
+| 1¼ in | 169 per yard, strips 2¾ in | 144 per yard, strips 3 in |
+| 1½ in | 121 per yard, strips 3⅛ in | 100 per yard, strips 3⅜ in |
+
+This is for fabric with 42 inches of usable width, cut into strips across the width, with the hexagons side by side in each strip. It includes nothing extra for matching prints, cutting mistakes or shrinking.
+
+#### An example: a flower garden throw
+
+Take the 50 × 60 inch throw with 1-inch hexies and ¼ inch to fold over. Each flower has one center and six petals, with a single row of path hexagons between the flowers.
+
+| Part | Hexagons | Strips of 2¼ in | Fabric to buy |
+| --- | --- | --- | --- |
+| Centers | 102 | 7 | ½ yard |
+| Petals | 612 | 39 | 2½ yards |
+| Path | 510 | 32 | 2 yards |
+| Together | 1,224 | 78 | 5 yards |
+
+That is if all petals are cut from one fabric. Every extra fabric is rounded up on its own, so a scrappy quilt needs more in total. Backing, batting and binding are not included.
+
+#### You need fewer papers than hexagons
+
+A paper can come out once all six sides of its hexagon are sewn, and then it can be used again. If you use each paper twice, the throw needs 612 papers instead of 1,224.
+
+How far you can go depends on how soon you join the flowers. If you never have more than six loose flowers waiting, the throw has about 200 papers in use at a time.
+
+On one sheet of Letter or A4 paper there is room for 21 hexagons with 1-inch sides. Print at 100 percent and measure one side before you print the rest.
+
+#### Doing this on an iPhone or iPad
+
+PaperHex works out hexagons, papers and fabric for your own size and layout, prints the papers and keeps track of the flowers you have sewn. It is coming to the App Store: https://enciworks.top/paperhex/
+
+#### Sources
+
+- [Missouri Star Quilt Company: Quilt sizes chart](https://www.missouriquiltco.com/blogs/missouri-star-blog/quilt-sizes-chart-every-standard-size-from-crib-to-king)
+- [Debby Kratovil: Cutting hexagons for English paper piecing, on measuring the side and 2½ inch strips for 1-inch hexies](https://debbykratovilquilts.blogspot.com/2019/08/cutting-hexagons-for-english-paper.html)
 
 ## Kimariji Keiko (決まり字稽古)
 

@@ -11,9 +11,9 @@ Full text of the product pages and guides: https://enciworks.top/llms-full.txt
 ## Apps
 
 - [Wattpane](https://enciworks.top/wattpane/): Live solar, home battery, grid and EV charger display that reads your devices over your own Wi-Fi. Free to use. Pro is $12.99 once. App Store: https://apps.apple.com/app/id6847901815
-- [Keypane](https://enciworks.top/keypane/): A local Wi-Fi remote for Harmony Hub that keeps working when the internet or the cloud is down. Free to use. Pro is $9.99 once. App Store: https://apps.apple.com/app/id6847902021
+- [Keypane](https://enciworks.top/keypane/): A Wi-Fi remote for Harmony Hub that sends commands straight to the hub, without an account or the cloud. Free to use. Pro is $9.99 once. App Store: https://apps.apple.com/app/id6847902021
 - [Pegcraft](https://enciworks.top/pegcraft/): Offline cribbage with a coach that shows why one discard beats another. Free to play. Pegcraft Coaching is $14.99 once. App Store: https://apps.apple.com/app/id6847902274
-- [SplitLap (SPLIT)](https://enciworks.top/split/): Offline track-day review: onboard video, corner notes and lap times side by side. Free, with no in-app purchases. App Store: https://apps.apple.com/app/id6848413477
+- [SplitLap (SPLIT)](https://enciworks.top/split/): Offline track-day review: onboard video, corner notes and lap times side by side. Free to download. SPLIT Pro, from version 1.2.0, is a one-time purchase ($19.99). App Store: https://apps.apple.com/app/id6848413477
 - [Amizu](https://enciworks.top/amizu/): Draw crochet charts, find skipped or double-worked stitches, and export a clean PDF. Free with one chart of your own. The full version is ¥2,400 once in Japan. App Store: https://apps.apple.com/app/id6850709764
 - [Evenhead](https://enciworks.top/evenhead/): Tap beside each lug and see which ones sound higher or lower than the rest. Free for one drum. The full version is $14.99 once. App Store: https://apps.apple.com/app/id6850709970
 - [Jass Coach](https://enciworks.top/jasscoach/en/): Play Swiss Schieber alone and offline, and look up what every trick revealed. Free to play. The full version is CHF 14.90 once. App Store: https://apps.apple.com/app/id6850710222
@@ -30,8 +30,10 @@ Full text of the product pages and guides: https://enciworks.top/llms-full.txt
 
 - [How to read Fronius, KOSTAL, go-e and sonnen over your own network](https://enciworks.top/wattpane/supported-inverters/): How to switch on and read the local interfaces of Fronius, KOSTAL Plenticore, go-e Charger and sonnenBatterie: paths, ports, tokens and limits.
 - [How to control a Harmony Hub locally, without the cloud](https://enciworks.top/keypane/harmony-hub-local-control/): What a Logitech Harmony Hub can still do inside your home network, how port 8088 works, what to set in the router, and what still needs Logitech.
+- [What still works with a Harmony Hub, and what depends on Logitech](https://enciworks.top/keypane/harmony-hub-after-discontinuation/): Logitech stopped making Harmony remotes in 2021. What a Harmony Hub still does, what depends on Logitech’s servers, and what the December 2026 outage showed.
 - [How to work out the best cribbage discard](https://enciworks.top/pegcraft/cribbage-discard-guide/): How to compare all 15 cribbage discards: score four cards over 46 cuts, then add or subtract the crib. One hand worked through with every number.
 - [How to compare onboard clips and prepare a timing CSV](https://enciworks.top/split/onboard-video-csv-guide/): How to compare two onboard clips by landmark, and the 14 CSV columns SplitLap reads: units, limits, video sync and AiM files. Header file included.
+- [How many hexagons do you need for a quilt?](https://enciworks.top/paperhex/how-many-hexagons-for-a-quilt/): How many EPP hexagons a baby, throw, twin, queen or king quilt takes in four hexie sizes, how much fabric to buy, and a quick way to check any chart.
 
 ## Privacy and support
 
